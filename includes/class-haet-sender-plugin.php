@@ -4,6 +4,9 @@ require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-ninja-forms.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-e-commerce.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-caldera-forms.php';
 
+if( file_exists(HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-woocommerce.php') )
+    require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-woocommerce.php';
+
 
 class Haet_Different_Plugin_Exception extends Exception {}
 
@@ -13,7 +16,7 @@ class Haet_Different_Plugin_Exception extends Exception {}
 **/
 class Haet_Sender_Plugin {
     protected $active_plugins;   
-    protected $current_plugin;
+    public $current_plugin;
     protected $mail;
     public static $plugins = array(
         'ninja-forms'   =>  array(
@@ -34,7 +37,18 @@ class Haet_Sender_Plugin {
             'class'     =>  'Haet_Sender_Plugin_Caldera_forms',
             'display_name' => 'Caldera Forms'
         ),
+        'woocommerce'   =>  array(
+            'name'      =>  'woocommerce',
+            'file'      =>  'woocommerce/woocommerce.php',
+            'class'     =>  'Haet_Sender_Plugin_WooCommerce',
+            'display_name' => 'WooCommerce'
+        )
     );
+    
+    public static function request_preview_instance(){
+        return false;
+    }
+
 
     public static function detect_plugin($mail){
         $active_plugins = Haet_Sender_Plugin::get_active_plugins();
@@ -89,7 +103,8 @@ class Haet_Sender_Plugin {
     public static function get_active_plugins() {
         $active_plugins = array();
         foreach (Haet_Sender_Plugin::$plugins as $plugin_name => $plugin) {
-            if(is_plugin_active($plugin['file']) || $plugin['file']=='')
+            if( class_exists($plugin['class']) && 
+                ( is_plugin_active($plugin['file']) || $plugin['file']=='' ) )
                 $active_plugins[$plugin_name] = $plugin;
         }
         return $active_plugins;
@@ -98,8 +113,9 @@ class Haet_Sender_Plugin {
     public static function get_plugin_options() {
         $options = array();
         foreach (Haet_Sender_Plugin::$plugins as $plugin_name => $plugin) {
-            $options[$plugin_name] = array('template'=>true,'sender'=>true);
-        }         
+            if( class_exists($plugin['class']) )
+                $options[$plugin_name] = $plugin['class']::get_plugin_default_options();
+        }
         $haet_mail_options = get_option('haet_mail_plugin_options');
         if (!empty($haet_mail_options)) {
             foreach ($haet_mail_options as $key => $option)
@@ -111,7 +127,13 @@ class Haet_Sender_Plugin {
 
     public static function save_plugin_options($saved_options) {
         $new_options = $_POST['haet_mail_plugins'];
-        $options = array_merge($saved_options,$new_options);
+        $options = $saved_options;
+        foreach ($new_options as $key => $value) {
+            if( isset( $saved_options[$key] ) )
+                $options[$key] = array_merge($saved_options[$key],$new_options[$key]);
+            else
+                $options[$key] = $new_options[$key];
+        }
 
         update_option('haet_mail_plugin_options', $options);
         return $options;
@@ -127,6 +149,15 @@ class Haet_Sender_Plugin {
     }
 
     /**
+    *   get_plugin_default_options()
+    *   define plugin specific default options
+    **/
+    public static function get_plugin_default_options(){
+        return array('template'=>true,'sender'=>true);
+    }
+
+
+    /**
     *   modify_template()
     *   mofify the email template before the content is added
     **/
@@ -140,5 +171,14 @@ class Haet_Sender_Plugin {
     **/
     public function modify_styled_mail($message){
         return $message;
-    }    
+    } 
+
+    public static function hook_plugins(){
+        $active_plugins = Haet_Sender_Plugin::get_active_plugins();
+        foreach ($active_plugins as $plugin) {
+            $plugin['class']::plugin_actions_and_filters();
+        }
+    }   
+
+    public static function plugin_actions_and_filters(){}
 }

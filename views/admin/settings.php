@@ -62,6 +62,8 @@
 									<div class="uploader">
 										<input id="haet_mailheaderimg" name="haet_mail_theme[headerimg]" type="text" value="<?php echo $theme_options['headerimg']; ?>"/>
 										<input id="haet_mailfilepicker" class="button upload_image_button" name="haet_mailfilepicker" type="text" value="<?php _e('Select image','haet_mail'); ?>" />
+										<input id="haet_mailheaderimg_width" name="haet_mail_theme[headerimg_width]" type="hidden" value="<?php echo $theme_options['headerimg_width']; ?>"/>
+										<input id="haet_mailheaderimg_height" name="haet_mail_theme[headerimg_height]" type="hidden" value="<?php echo $theme_options['headerimg_height']; ?>"/>
 									</div>
 									<p class="description"><?php _e('Add your logo or image header (optional). max 600px wide','haet_mail'); ?></p>
 								</td>
@@ -205,6 +207,42 @@
 							</tr>
 							<tr>
 								<th scope="row">
+									<label for="haet_mailsubheadlinefont"><?php _e('Subsubheadline Font','haet_mail'); ?></label>
+								</th>
+								<td>
+									<select  id="haet_mailsubheadlinefont" name="haet_mail_theme[subheadlinefont]">
+										<?php foreach ($fonts as $font => $display_name) :?>
+											<option value="<?php echo $font; ?>" <?php echo ($theme_options['subheadlinefont']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
+										<?php endforeach; ?>
+									</select>
+									
+									<select  id="haet_mailsubheadlinefontsize" name="haet_mail_theme[subheadlinefontsize]">
+										<?php for ($fontsize=12; $fontsize<=50; $fontsize++) :?>
+											<option value="<?php echo $fontsize; ?>" <?php echo ($theme_options['subheadlinefontsize']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
+										<?php endfor; ?>
+									</select>
+
+									<select  id="haet_mailsubheadlinealign" name="haet_mail_theme[subheadlinealign]">
+										<option value="left" <?php echo ($theme_options['subheadlinealign']=="left"?"selected":""); ?>><?php _e('Left','haet_mail'); ?></option>
+										<option value="center" <?php echo ($theme_options['subheadlinealign']=="center"?"selected":""); ?>><?php _e('Center','haet_mail'); ?></option>
+										<option value="right" <?php echo ($theme_options['subheadlinealign']=="right"?"selected":""); ?>><?php _e('Right','haet_mail'); ?></option>
+									</select>
+
+									<input type="text" class="color" id="haet_mailsubheadlinecolor" name="haet_mail_theme[subheadlinecolor]" value="<?php echo $theme_options['subheadlinecolor']; ?>">
+
+									<input type="hidden" name="haet_mail_theme[subheadlinebold]" value="0">
+									<input type="checkbox" id="haet_mailsubheadlinebold" name="haet_mail_theme[subheadlinebold]" value="1" <?php echo ($theme_options['subheadlinebold']==1?'checked':''); ?>>
+									<label for="haet_mailsubheadlinebold"><?php _e('Bold','haet_mail'); ?></label>
+									
+									&nbsp;&nbsp; 
+									
+									<input type="hidden" name="haet_mail_theme[subheadlineitalic]" value="0">
+									<input type="checkbox" id="haet_mailsubheadlineitalic" name="haet_mail_theme[subheadlineitalic]" value="1" <?php echo ($theme_options['subheadlineitalic']==1?'checked':''); ?>>
+									<label for="haet_mailsubheadlineitalic"><?php _e('Italic','haet_mail'); ?></label>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
 									<label for="haet_mailtextfont"><?php _e('Content Font','haet_mail'); ?></label>
 								</th>
 								<td>
@@ -239,7 +277,24 @@
 									<label for="haet_mailtextitalic"><?php _e('Italic','haet_mail'); ?></label>
 								</td>
 							</tr>
+							<tr>
+								<th scope="row">
+									<label for="haet_mailtextfont"><?php _e('Link styling','haet_mail'); ?></label>
+								</th>
+								<td>
+									<input type="text" class="color" id="haet_maillinkcolor" name="haet_mail_theme[linkcolor]" value="<?php echo $theme_options['linkcolor']; ?>">
 
+									<input type="hidden" name="haet_mail_theme[linkbold]" value="0">
+									<input type="checkbox" id="haet_maillinkbold" name="haet_mail_theme[linkbold]" value="1" <?php echo ($theme_options['linkbold']==1?'checked':''); ?>>
+									<label for="haet_maillinkbold"><?php _e('Bold','haet_mail'); ?></label>
+									
+									&nbsp;&nbsp; 
+									
+									<input type="hidden" name="haet_mail_theme[linkunderline]" value="0">
+									<input type="checkbox" id="haet_maillinkunderline" name="haet_mail_theme[linkunderline]" value="1" <?php echo ($theme_options['linkunderline']==1?'checked':''); ?>>
+									<label for="haet_maillinkunderline"><?php _e('Underline','haet_mail'); ?></label>
+								</td>
+							</tr>
 						</tbody>
 					</table>
 				</div>
@@ -343,7 +398,13 @@
 					</table>
 				</div>
 			</div>
-		<?php break; ?>
+		<?php default:
+			$is_plugin_tab = false;
+			if( isset($active_plugins[ $_GET['tab'] ] ) ){
+				$active_plugins[ $_GET['tab'] ]['class']::settings_tab();
+				$is_plugin_tab = true;
+			}
+		break; ?>
 	<?php } //switch Tab ?>
 	<div class="submit">
 		<input type="submit" name="update_haet_mailSettings" class="button-primary" value="<?php _e('Save and Preview', 'haet_mail') ?>" />
@@ -352,18 +413,20 @@
 </form>
 <iframe id="mailtemplatepreview" style="width:800px; height:480px; border:1px solid #ccc;" ></iframe>
 <br>
-<div class="postbox haet-mail-send-test">
-	<h3 class="hndle"><span><?php _e('Send a test mail','haet_mail'); ?></span></h3>
-	<div style="" class="inside">
-		<input id="haet_mail_test_address" required type="email" placeholder="you@example.org"> 
-		<button class="button-secondary" id="haet_mail_test_submit"><?php _e('send test mail','haet_mail'); ?></button>
-		<div id="haet_mail_test_sent" class="haet-mail-dialog" title="<?php _e('Email sent','haet_mail'); ?>">
-			<p>
-				<?php _e('Your message has been sent.','haet_mail'); ?>
-			</p>
+<?php if( !$is_plugin_tab ): ?>
+	<div class="postbox haet-mail-send-test">
+		<h3 class="hndle"><span><?php _e('Send a test mail','haet_mail'); ?></span></h3>
+		<div style="" class="inside">
+			<input id="haet_mail_test_address" required type="email" placeholder="you@example.org"> 
+			<button class="button-secondary" id="haet_mail_test_submit"><?php _e('send test mail','haet_mail'); ?></button>
+			<div id="haet_mail_test_sent" class="haet-mail-dialog" title="<?php _e('Email sent','haet_mail'); ?>">
+				<p>
+					<?php _e('Your message has been sent.','haet_mail'); ?>
+				</p>
+			</div>
 		</div>
 	</div>
-</div>
+<?php endif; ?>
 
 		
 

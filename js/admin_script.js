@@ -79,6 +79,8 @@ jQuery(document).ready(function($) {
 			attachment = file_frame.state().get('selection').first().toJSON();
 			// Do something with attachment.id and/or attachment.url here
 			$('#haet_mailheaderimg').val(attachment.url);
+			$('#haet_mailheaderimg_width').val(attachment.width);
+			$('#haet_mailheaderimg_height').val(attachment.height);
 			haet_mail.ajaxSave();
 		});
 		// Finally, open the modal
@@ -111,5 +113,3 @@ jQuery(document).ready(function($) {
 }); 
 
 
-
-	//$('#haet_mailfooterleftcolor,#haet_mailfootercentercolor,#haet_mailfooterrightcolor').wpColorPicker();

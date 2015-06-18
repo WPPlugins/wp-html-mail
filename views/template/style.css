@@ -19,13 +19,18 @@ body{
   color:            ###headercolor###;
   background:       ###headerbackground###;
   font-family:      ###headerfont###;
-  text-align:       ###headeralign###;
+  text-align:       ###headeralign###!important;
   padding:          ###headerpaddingtop###px ###headerpaddingright###px ###headerpaddingbottom###px ###headerpaddingleft###px;
 }
 
 .header-image{
     max-width: 600px;
     height:auto;
+}
+
+.full-width-header-image{
+    width: 100%;
+    display: block;
 }
 
 .footer-text {
@@ -71,13 +76,22 @@ hr {
   border-bottom: 1px solid #cccccc;
 }
 
-h1,h2,h3,h4 {
+h1 {
   font-size:        ###headlinefontsize###px;
   font-weight:      ###headlinebold###;
   font-style:       ###headlineitalic###;
   color:            ###headlinecolor###;
   font-family:      ###headlinefont###;
   text-align:       ###headlinealign###;
+}
+
+h2,h3,h4 {
+  font-size:        ###subheadlinefontsize###px;
+  font-weight:      ###subheadlinebold###;
+  font-style:       ###subheadlineitalic###;
+  color:            ###subheadlinecolor###;
+  font-family:      ###subheadlinefont###;
+  text-align:       ###subheadlinealign###;
 }
 
 .subtitle {
@@ -98,4 +112,10 @@ h1,h2,h3,h4 {
   font-weight:      ###textbold###;
   font-style:       ###textitalic###;
   line-height:      1.5;
+}
+
+a{
+  color:            ###linkcolor###;
+  font-weight:      ###linkbold###;
+  text-decoration:  ###linkunderline###;
 }

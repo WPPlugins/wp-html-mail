@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Use custom HTML mail templates for your WordPress mails
-Version: 0.3
+Version: 0.4
 Author: haet webdevelopment
 Author URI: http://etzelstorfer.com
 License: GPLv2 or later
@@ -39,6 +39,7 @@ if (isset($haet_mail)) {
 
 
 
+
 function haet_mail_init(){
     if(!isset($haet_mail)) 
         $haet_mail = new haet_mail();
@@ -46,7 +47,9 @@ function haet_mail_init(){
 }
 register_activation_hook( __FILE__, 'haet_mail_init');
 
-
+// delete_option('haet_mail_theme_options');
+// delete_option('haet_mail_options');
+// delete_option('haet_mail_plugin_options');
 
 
 	

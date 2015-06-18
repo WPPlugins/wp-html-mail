@@ -10,7 +10,7 @@ class haet_mail {
 	}
 
 	function __construct(){
-
+		Haet_Sender_Plugin::hook_plugins();
 	}
 	
 	
@@ -49,18 +49,29 @@ class haet_mail {
             'headerpaddingbottom'	=>	12,
             'headerpaddingleft'		=>	24,
             'headerimg'				=>	'',
+            'headerimg_width'		=>	'',
+            'headerimg_height'		=>	'',
             'headlinefont'			=>	'Helvetica, Arial, sans-serif',
             'headlinealign'			=> 	'left',
             'headlinefontsize'		=>	18,
             'headlinebold'			=>	1,
             'headlineitalic'		=>	0,
             'headlinecolor'			=>	'#374550',
+            'subheadlinefont'		=>	'Helvetica, Arial, sans-serif',
+            'subheadlinealign'		=> 	'left',
+            'subheadlinefontsize'	=>	15,
+            'subheadlinebold'		=>	1,
+            'subheadlineitalic'		=>	0,
+            'subheadlinecolor'		=>	'#374550',
             'textfont'				=>	'Helvetica, Arial, sans-serif',
             'textalign'				=> 	'left',
             'textfontsize'			=>	14,
             'textbold'				=>	0,
             'textitalic'			=>	0,
             'textcolor'				=>	'#333333',
+            'linkcolor'				=>	'#777777',
+            'linkbold'				=>	0,
+            'linkunderline'			=>	1,
             'footer'				=> 	'<p>Sample Footer text: &copy; 2015 Acme, Inc.</p><p><strong>Acme, Inc.</strong></p><p>123 Main St.<br>Springfield, MA 12345<br><a href="http://www.acme-inc.com">www.acme-inc.com</a></p>',
             'footerlink'			=>	1,
             'footerbackground'		=>	'',
@@ -118,10 +129,9 @@ class haet_mail {
 		else
 			$tab = 'general';
 		
-		if($tab=='plugins'){
-			$active_plugins = Haet_Sender_Plugin::get_active_plugins();
-			$plugin_options = Haet_Sender_Plugin::get_plugin_options();
-		}
+		$active_plugins = Haet_Sender_Plugin::get_active_plugins();
+		$plugin_options = Haet_Sender_Plugin::get_plugin_options();
+		
 		if(isset($_POST['haet_mail']) )
 			$options = $this->save_options($options);
 		if(isset($_POST['haet_mail_theme']) )
@@ -141,20 +151,47 @@ class haet_mail {
 		if(isset($_POST['haet_mail_create_template']) && $_POST['haet_mail_create_template']==1 )
 			$this->create_custom_template();
 
+		foreach ($active_plugins as $plugin) {
+			if ( $plugin['name'] == $tab ){
+				$sender_plugin = $plugin['class']::request_preview_instance();
+				$sender_plugin->current_plugin = $plugin;
+			}
+		}
+
 		$template = $this->get_template($theme_options);
-		$template = str_replace('{#mailcontent#}', '<h1>Lorem ipsum dolor sit amet</h1>
-			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+		if( $sender_plugin )
+			$template = $sender_plugin->modify_template($template);
+
+		$demo_content = '<h1>Lorem ipsum dolor sit amet</h1>
+			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed <a href="#">diam nonumy</a> eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
 			<br>
 			<br>
-			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ', $template);
+			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ';
+		$demo_content = apply_filters( 'haet_mail_demo_content' , $demo_content, $options, $plugin_options, $tab );
+		if( $sender_plugin )
+			$demo_content = $sender_plugin->modify_content($demo_content);
+		$template = str_replace('{#mailcontent#}', $demo_content, $template);
+
+		if( $sender_plugin ){
+			$template = $sender_plugin->modify_styled_mail($template);
+			$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
+		}
+
+		//$template = $this->inline_css($template);
+
 		$tabs = array(
     		'general' 	=>  __('General','haet_mail'),
 	    	'header' 	=>  __('Header','haet_mail'),
-	        'content' 	=>  __('Content','haet_mail'),
-	        'footer'	=>  __('Footer','haet_mail'),
-	        'plugins'	=>  __('Plugins','haet_mail'),
-	        'advanced'	=>  __('Advanced','haet_mail'),
+	        'content' 	=>  __('Content','haet_mail')
 	    );
+		foreach ($active_plugins as $plugin) {
+			if ( method_exists( $plugin['class'], 'settings_tab' ) )
+				$tabs[ $plugin['name'] ] =  $plugin['display_name'];
+		}
+
+	    $tabs['footer']		=  __('Footer','haet_mail');
+	    $tabs['plugins']	=  __('Plugins','haet_mail');
+	    $tabs['advanced']	=  __('Advanced','haet_mail');
 	    
 		include HAET_MAIL_PATH.'views/admin/settings.php';
 	
@@ -179,6 +216,7 @@ class haet_mail {
 		}
 
 		update_option('haet_mail_theme_options', $options);
+		
 		return $options;
 	}
 
@@ -236,7 +274,8 @@ class haet_mail {
 		// $message.='ACTIVE-PLUGINS: '.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'<br>';
 
 		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
-		
+
+
 		if($use_template){
 			$message = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $message); //replace links like <http://... with <a href="http://..."
 			if( $sender_plugin ){
@@ -249,10 +288,12 @@ class haet_mail {
 	        $message = str_replace('{#mailcontent#}',$message,$template);
 
 			$message = str_replace('{#mailsubject#}',$subject,$message);
+
 			$message = stripslashes(str_replace('\\&quot;','',$message));
 
 			if( $sender_plugin ){
 				$message = $sender_plugin->modify_styled_mail($message);
+				$message = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $message);
 			}
 			$message = $this->inline_css($message);
 
@@ -308,14 +349,20 @@ class haet_mail {
 	function get_template($options){
 		$template=$this->load_template_file('default');
 		if(isset($options['headerimg']))
-			$options['headertext'] = '<img class="header-image" src="'.$options['headerimg'].'" alt="'.$options['headertext'].'">';
-		if(isset($options['footerlink']))
+			$options['headertext'] = '<img class="header-image'.
+										(isset($options['headerimg_width']) && $options['headerimg_width']>580?' full-width-header-image':'').'" src="'.$options['headerimg'].'" '.
+										(isset($options['headerimg_width'])?'width="'.$options['headerimg_width'].'" ':'').
+										(isset($options['headerimg_height'])?'height="'.$options['headerimg_height'].'" ':'').
+										' alt="'.$options['headertext'].'">';
+		if(isset($options['footerlink']) && $options['footerlink']==1)
 			$options['footer'].= '<p style="text-align:center;"><br><br><a href="http://wp-html-mail.com" class="footerlink"><img src="'.HAET_MAIL_URL.'/images/powered-by.png" alt="powered by WP HTML mail"></a></p>';
 		foreach ($options as $option => $value) {
 			if(strpos($option, 'bold'))
 				$value=($value==1?'bold':'normal');
 			if(strpos($option, 'italic'))
 				$value=($value==1?'italic':'normal');
+			if(strpos($option, 'underline'))
+				$value=($value==1?'underline':'none');
 			$template = str_replace('###'.$option.'###', $value, $template);
 		}
 		return $template;
@@ -351,6 +398,8 @@ class haet_mail {
 		else
 			return $url.'&tab='.$tab;
 	}
+
+	
 
 }
 
