@@ -10,7 +10,7 @@ class haet_mail {
 	}
 
 	function __construct(){
-		Haet_Sender_Plugin::hook_plugins();
+		add_action( 'plugins_loaded', 'Haet_Sender_Plugin::hook_plugins' );
 	}
 	
 	
@@ -130,6 +130,7 @@ class haet_mail {
 			$tab = 'general';
 		
 		$active_plugins = Haet_Sender_Plugin::get_active_plugins();
+		$available_plugins = Haet_Sender_Plugin::get_available_plugins();
 		$plugin_options = Haet_Sender_Plugin::get_plugin_options();
 		
 		if(isset($_POST['haet_mail']) )
@@ -159,7 +160,7 @@ class haet_mail {
 		}
 
 		$template = $this->get_template($theme_options);
-		if( $sender_plugin )
+		if( isset($sender_plugin) )
 			$template = $sender_plugin->modify_template($template);
 
 		$demo_content = '<h1>Lorem ipsum dolor sit amet</h1>
@@ -168,11 +169,11 @@ class haet_mail {
 			<br>
 			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ';
 		$demo_content = apply_filters( 'haet_mail_demo_content' , $demo_content, $options, $plugin_options, $tab );
-		if( $sender_plugin )
+		if( isset( $sender_plugin ) )
 			$demo_content = $sender_plugin->modify_content($demo_content);
 		$template = str_replace('{#mailcontent#}', $demo_content, $template);
 
-		if( $sender_plugin ){
+		if( isset( $sender_plugin ) ){
 			$template = $sender_plugin->modify_styled_mail($template);
 			$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
 		}
@@ -269,9 +270,9 @@ class haet_mail {
 		else
 			$use_template = $sender_plugin->use_template();
 
-		// $message.='<pre>=====POST:'.print_r($_POST,true).'</pre>';
+		//$message.='<pre>=====POST:'.print_r($_POST,true).'</pre>';
 		// $message.='SENDER-PLUGIN: <pre>'.print_r($sender_plugin,true).'</pre><br>';
-		// $message.='ACTIVE-PLUGINS: '.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'<br>';
+		// $message.='ACTIVE-PLUGINS: <pre>'.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'</pre><br>';
 
 		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
 
@@ -291,7 +292,7 @@ class haet_mail {
 
 			$message = stripslashes(str_replace('\\&quot;','',$message));
 
-			if( $sender_plugin ){
+			if( isset($sender_plugin) ){
 				$message = $sender_plugin->modify_styled_mail($message);
 				$message = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $message);
 			}
@@ -315,7 +316,9 @@ class haet_mail {
 			add_filter( 'wp_mail_from', array($this,'set_mail_from_address'), 0 );
 			add_filter( 'wp_mail_from_name', array($this,'set_mail_sender_name'), 0 );
 		}
-		
+
+		// Field values in Ninja Forms and of course also in other plugins are encoded and otherwise not suitable for subjects
+		$subject = html_entity_decode( $subject );
 		return compact( 'to', 'subject', 'message', 'headers', 'attachments' );
 	}
 	
@@ -348,7 +351,7 @@ class haet_mail {
 
 	function get_template($options){
 		$template=$this->load_template_file('default');
-		if(isset($options['headerimg']))
+		if(isset($options['headerimg']) && strlen($options['headerimg'])>5 )
 			$options['headertext'] = '<img class="header-image'.
 										(isset($options['headerimg_width']) && $options['headerimg_width']>580?' full-width-header-image':'').'" src="'.$options['headerimg'].'" '.
 										(isset($options['headerimg_width'])?'width="'.$options['headerimg_width'].'" ':'').
@@ -394,7 +397,7 @@ class haet_mail {
 	function get_tab_url($tab) {
 		$url = $_SERVER['REQUEST_URI'];
 		if(strpos($url, 'tab='))
-			return preg_replace("/&tab=[a-z]*/", '&tab='.$tab, $url);
+			return preg_replace("/&tab=[a-z\-]*/", '&tab='.$tab, $url);
 		else
 			return $url.'&tab='.$tab;
 	}

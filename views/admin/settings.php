@@ -335,26 +335,37 @@
 		<?php case 'plugins':?>
 			<div class="postbox">
 				<h3 class="hndle"><span><?php _e('Use template for mails sent by your installed plugins','haet_mail'); ?></span></h3>
-				<div style="" class="inside">
-					<table class="form-table">
-						<tbody>
-							<?php foreach ($active_plugins as $plugin_name => $plugin): ?>
-							    <tr valign="top">
-							    	<th scope="row"><label><?php echo $plugin['display_name']; ?></label></th>
-							    	<td>
-							    		<input type="hidden" name="haet_mail_plugins[<?php echo $plugin_name; ?>][template]" value="0">
-							    		<input type="checkbox" id="haet_mail_plugins_<?php echo $plugin_name; ?>_template" name="haet_mail_plugins[<?php echo $plugin_name; ?>][template]" value="1" <?php echo (isset($plugin_options[$plugin_name]['template']) && $plugin_options[$plugin_name]['template']==1 || !isset($plugin_options[$plugin_name])?'checked':''); ?>>
-							    		<label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Use template','haet_mail'); ?></label>&nbsp;&nbsp;&nbsp;
-							    		<input type="hidden" name="haet_mail_plugins[<?php echo $plugin_name; ?>][sender]" value="0">
-							    		<input type="checkbox" id="haet_mail_plugins_<?php echo $plugin_name; ?>_sender" name="haet_mail_plugins[<?php echo $plugin_name; ?>][sender]" value="1" <?php echo (isset($plugin_options[$plugin_name]['sender']) && $plugin_options[$plugin_name]['sender']==1 || !isset($plugin_options[$plugin_name])?'checked':''); ?>>
-							    		<label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Overwrite sender','haet_mail'); ?></label>
-							    	</td>
-							    </tr>
-							<?php endforeach;?>
-							
-						</tbody>
-					</table>
-				</div>
+				<ul style="" class="inside haet-mail-plugins clearfix">
+					<?php 
+					foreach ($active_plugins as $plugin_name => $plugin): 
+						include HAET_MAIL_PATH.'views/admin/single-plugin.php';
+					endforeach;
+
+					foreach ($available_plugins as $plugin_name => $plugin): 
+						if( !array_key_exists($plugin_name, $active_plugins) )
+							include HAET_MAIL_PATH.'views/admin/single-plugin.php';
+					endforeach;
+
+					$buyable_plugins = array(
+						'woocommerce'   =>  array(
+						    'name'      =>  'woocommerce',
+						    'file'      =>  'woocommerce/woocommerce.php',
+						    'class'     =>  'Haet_Sender_Plugin_WooCommerce',
+						    'display_name' => 'WooCommerce'
+						),
+						'easy-digital-downloads'	=>	array(
+					        'name'      =>  'easy-digital-downloads',
+					        'file'      =>  'easy-digital-downloads/easy-digital-downloads.php',
+					        'class'     =>  'Haet_Sender_Plugin_EDD',
+					        'display_name' => 'Easy Digital Downloads'
+					    )
+						);
+					foreach ($buyable_plugins as $plugin_name => $plugin): 
+						if( !array_key_exists($plugin_name, $available_plugins) )
+							include HAET_MAIL_PATH.'views/admin/single-plugin.php';
+					endforeach;
+					?>
+				</ul>
 			</div>
 		<?php break; ?>
 		<?php break; ?>
@@ -413,7 +424,7 @@
 </form>
 <iframe id="mailtemplatepreview" style="width:800px; height:480px; border:1px solid #ccc;" ></iframe>
 <br>
-<?php if( !$is_plugin_tab ): ?>
+<?php if( !isset($is_plugin_tab) || false===$is_plugin_tab ): ?>
 	<div class="postbox haet-mail-send-test">
 		<h3 class="hndle"><span><?php _e('Send a test mail','haet_mail'); ?></span></h3>
 		<div style="" class="inside">

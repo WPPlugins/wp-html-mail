@@ -4,10 +4,6 @@ require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-ninja-forms.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-e-commerce.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-caldera-forms.php';
 
-if( file_exists(HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-woocommerce.php') )
-    require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-woocommerce.php';
-
-
 class Haet_Different_Plugin_Exception extends Exception {}
 
 /**
@@ -18,32 +14,31 @@ class Haet_Sender_Plugin {
     protected $active_plugins;   
     public $current_plugin;
     protected $mail;
-    public static $plugins = array(
-        'ninja-forms'   =>  array(
-            'name'      =>  'ninja-forms',
-            'file'      =>  'ninja-forms/ninja-forms.php',
-            'class'     =>  'Haet_Sender_Plugin_Ninja_forms',
-            'display_name' => 'Ninja Forms'
-        ),
-        'wp-e-commerce'   =>  array(
-            'name'      =>  'wp-e-commerce',
-            'file'      =>  'wp-e-commerce/wp-shopping-cart.php',
-            'class'     =>  'Haet_Sender_Plugin_WP_E_Commerce',
-            'display_name' => 'WP eCommerce'
-        ),
-        'caldera-forms'   =>  array(
-            'name'      =>  'caldera-forms',
-            'file'      =>  'caldera-forms/caldera-core.php',
-            'class'     =>  'Haet_Sender_Plugin_Caldera_forms',
-            'display_name' => 'Caldera Forms'
-        ),
-        'woocommerce'   =>  array(
-            'name'      =>  'woocommerce',
-            'file'      =>  'woocommerce/woocommerce.php',
-            'class'     =>  'Haet_Sender_Plugin_WooCommerce',
-            'display_name' => 'WooCommerce'
-        )
-    );
+
+    public static function get_available_plugins(){
+        $plugins = array(
+            'ninja-forms'   =>  array(
+                'name'      =>  'ninja-forms',
+                'file'      =>  'ninja-forms/ninja-forms.php',
+                'class'     =>  'Haet_Sender_Plugin_Ninja_forms',
+                'display_name' => 'Ninja Forms'
+            ),
+            'wp-e-commerce'   =>  array(
+                'name'      =>  'wp-e-commerce',
+                'file'      =>  'wp-e-commerce/wp-shopping-cart.php',
+                'class'     =>  'Haet_Sender_Plugin_WP_E_Commerce',
+                'display_name' => 'WP eCommerce'
+            ),
+            'caldera-forms'   =>  array(
+                'name'      =>  'caldera-forms',
+                'file'      =>  'caldera-forms/caldera-core.php',
+                'class'     =>  'Haet_Sender_Plugin_Caldera_forms',
+                'display_name' => 'Caldera Forms'
+            ),
+        );
+
+        return apply_filters( 'haet_mail_available_plugins', $plugins );
+    }
     
     public static function request_preview_instance(){
         return false;
@@ -102,7 +97,7 @@ class Haet_Sender_Plugin {
     **/
     public static function get_active_plugins() {
         $active_plugins = array();
-        foreach (Haet_Sender_Plugin::$plugins as $plugin_name => $plugin) {
+        foreach (Haet_Sender_Plugin::get_available_plugins() as $plugin_name => $plugin) {
             if( class_exists($plugin['class']) && 
                 ( is_plugin_active($plugin['file']) || $plugin['file']=='' ) )
                 $active_plugins[$plugin_name] = $plugin;
@@ -112,14 +107,19 @@ class Haet_Sender_Plugin {
 
     public static function get_plugin_options() {
         $options = array();
-        foreach (Haet_Sender_Plugin::$plugins as $plugin_name => $plugin) {
+        foreach (Haet_Sender_Plugin::get_available_plugins() as $plugin_name => $plugin) {
             if( class_exists($plugin['class']) )
                 $options[$plugin_name] = $plugin['class']::get_plugin_default_options();
         }
         $haet_mail_options = get_option('haet_mail_plugin_options');
         if (!empty($haet_mail_options)) {
-            foreach ($haet_mail_options as $key => $option)
-                $options[$key] = $option;
+            foreach ($haet_mail_options as $key => $option){
+                if( is_array($option) ){
+                    foreach ($option as $sub_key => $sub_option)
+                        $options[$key][$sub_key] = $sub_option;    
+                }else
+                    $options[$key] = $option;
+            }
         }               
         update_option('haet_mail_plugin_options', $options);
         return $options;
