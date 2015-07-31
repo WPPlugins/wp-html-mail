@@ -98,8 +98,6 @@ class haet_mail {
 			foreach ($haet_mail_options as $key => $option)
 				$options[$key] = $option;
 		}				
-		$options['footerlinkcolor'] = '#dddddd';
-		$options['footerlinkshadowcolor'] = '#666666';
 		update_option('haet_mail_theme_options', $options);
 		return $options;
 	}
@@ -349,6 +347,37 @@ class haet_mail {
 		return $template_content;
 	}
 
+
+
+	function get_footer_link_color( $hex ) {
+		$percent = 0.3;
+		// validate hex string
+		
+		$hex = preg_replace( '/[^0-9a-f]/i', '', $hex );
+		$new_hex = '#';
+		
+		if ( strlen( $hex ) < 6 ) {
+			$hex = $hex[0] + $hex[0] + $hex[1] + $hex[1] + $hex[2] + $hex[2];
+		}
+		
+		$sum_color = 0;
+		for ($i = 0; $i < 3; $i++) {
+			$sum_color += hexdec( substr( $hex, $i*2, 2 ) );
+		}
+		if( ($sum_color/3) > 128 )//it's a light background color
+			$percent = -0.3;
+		
+		// convert to decimal and change luminosity
+		for ($i = 0; $i < 3; $i++) {
+			$dec = hexdec( substr( $hex, $i*2, 2 ) );
+			$dec = min( max( 0, $dec + $dec * $percent ), 255 ); 
+			$new_hex .= str_pad( dechex( $dec ) , 2, 0, STR_PAD_LEFT );
+		}		
+		
+		return $new_hex;
+	}
+
+
 	function get_template($options){
 		$template=$this->load_template_file('default');
 		if(isset($options['headerimg']) && strlen($options['headerimg'])>5 )
@@ -357,8 +386,10 @@ class haet_mail {
 										(isset($options['headerimg_width'])?'width="'.$options['headerimg_width'].'" ':'').
 										(isset($options['headerimg_height'])?'height="'.$options['headerimg_height'].'" ':'').
 										' alt="'.$options['headertext'].'">';
-		if(isset($options['footerlink']) && $options['footerlink']==1)
-			$options['footer'].= '<p style="text-align:center;"><br><br><a href="http://wp-html-mail.com" class="footerlink"><img src="'.HAET_MAIL_URL.'/images/powered-by.png" alt="powered by WP HTML mail"></a></p>';
+		if(isset($options['footerlink']) && $options['footerlink']==1){
+			$footerlinkcolor = $this->get_footer_link_color( ($options['footerbackground']!=''?$options['footerbackground']:$options['background']) ); 
+			$options['footer'].= '<p style="text-align:center;"><br><br><a href="http://wp-html-mail.com" class="footerlink" style="color:'.$footerlinkcolor.'">powered by WP HTML mail</a></p>';
+		}
 		foreach ($options as $option => $value) {
 			if(strpos($option, 'bold'))
 				$value=($value==1?'bold':'normal');
