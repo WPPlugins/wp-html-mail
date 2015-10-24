@@ -32,7 +32,7 @@
 								</td>
 							</tr>
 							<tr valign="top">
-								<th scope="row"><label for="haet_mailfromaddress"><?php _e('Email sender adress','haet_mail'); ?></label></th>
+								<th scope="row"><label for="haet_mailfromaddress"><?php _e('Email sender address','haet_mail'); ?></label></th>
 								<td>
 									<input type="text" class="regular-text" id="haet_mailfromaddress" name="haet_mail[fromaddress]" value="<?php echo $options['fromaddress']; ?>">
 								</td>

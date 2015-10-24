@@ -309,7 +309,7 @@ class haet_mail {
 	    }
 		
 		$use_sender = !$sender_plugin || $sender_plugin->use_sender();
-		$use_sender = $use_template = apply_filters( 'haet_mail_use_sender', $use_sender, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
+		$use_sender = apply_filters( 'haet_mail_use_sender', $use_sender, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
 		if ($use_sender){
 			add_filter( 'wp_mail_from', array($this,'set_mail_from_address'), 0 );
 			add_filter( 'wp_mail_from_name', array($this,'set_mail_sender_name'), 0 );
