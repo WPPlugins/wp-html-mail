@@ -38,6 +38,7 @@
     .header-image{
         max-width: 600px;
         height:auto;
+        vertical-align: top;
     }
 
     .full-width-header-image{
@@ -130,11 +131,16 @@
     .body-text li {
         font-family:      ###textfont###;
         font-size:        ###textfontsize###px;
-        text-align:       ###textalign###;
         color:            ###textcolor###;
         font-weight:      ###textbold###;
         font-style:       ###textitalic###;
         line-height:      1.5;
+    }
+
+    .body-text,
+    .body-text td,
+    .body-text th{
+        text-align:       ###textalign###;
     }
 
     a{
@@ -143,8 +149,13 @@
         text-decoration:  ###linkunderline###;
     }
     
-
-
+    .body-text .content-twocol td,
+    .body-text .content-twocol h1,
+    .body-text .content-twocol h2,
+    .body-text .content-twocol h3,
+    .body-text .content-twocol h4{
+        text-align: left;
+    }
 
     body {
       margin: 0;
@@ -214,6 +225,20 @@
 
       .header-image{
         max-width: 100% !important;
+      }
+
+      td[class*="one-half"] {
+        display: block;
+        width: 100% !important;
+      }
+
+      td[class*="one-half"],
+      td[class*="one-half"] p,
+      td[class*="one-half"] h1,
+      td[class*="one-half"] h2,
+      td[class*="one-half"] h3,
+      td[class*="one-half"] h4{
+        text-align: ###textalign###!important;
       }
     }
     .ios-footer a {

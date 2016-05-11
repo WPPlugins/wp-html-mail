@@ -1,10 +1,17 @@
 <?php
 
-class haet_mail {
-	/**
-	 * initialize the plugin on activation
-	 *  - set options with default values
-	 */
+final class Haet_Mail {
+	
+	private static $instance;
+	
+	public static function instance(){
+		if (!isset(self::$instance) && !(self::$instance instanceof Haet_Mail)) {
+			self::$instance = new Haet_Mail();
+		}
+
+		return self::$instance;
+	}
+
 	function init() {
 		$this->get_options();
 	}
@@ -272,7 +279,7 @@ class haet_mail {
 		// $message.='SENDER-PLUGIN: <pre>'.print_r($sender_plugin,true).'</pre><br>';
 		// $message.='ACTIVE-PLUGINS: <pre>'.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'</pre><br>';
 
-		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
+		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array('to' => $to, 'subject' => $subject, 'message' => $message, 'headers' => $headers, 'attachments' => $attachments, 'sender_plugin' => ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
 
 
 		if($use_template){
@@ -426,16 +433,19 @@ class haet_mail {
 	}
 
 	function get_tab_url($tab) {
-		$url = $_SERVER['REQUEST_URI'];
-		if(strpos($url, 'tab='))
-			return preg_replace("/&tab=[a-z\-]*/", '&tab='.$tab, $url);
-		else
-			return $url.'&tab='.$tab;
+		$url = get_admin_url(null,'options-general.php?page=wp-html-mail');//$_SERVER['REQUEST_URI'];
+		return $url.'&tab='.$tab;
 	}
 
 	
 
 }
 
+function Haet_Mail()
+{
+	return Haet_Mail::instance();
+}
+
+Haet_Mail();
 
 ?>

@@ -3,13 +3,13 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Use custom HTML mail templates for your WordPress mails
-Version: 1.2
-Author: haet webdevelopment
-Author URI: http://etzelstorfer.com
+Version: 2.0
+Author: Hannes Etzelstorfer
+Author URI: http://etzelstorfer.com/en/
 License: GPLv2 or later
 */
 
-/*  Copyright 2015 Hannes Etzelstorfer (email : hannes@etzelstorfer.com) */
+/*  Copyright 2016 Hannes Etzelstorfer (email : hannes@etzelstorfer.com) */
 
 
 define( 'HAET_MAIL_PATH', plugin_dir_path(__FILE__) );
@@ -23,27 +23,21 @@ load_plugin_textdomain('haet_mail', false, dirname( plugin_basename( __FILE__ ) 
 
 
 
-if (class_exists("haet_mail")) {
-	$haet_mail = new haet_mail();
-}
-
 //Actions and Filters	
-if (isset($haet_mail)) {
-    add_filter('wp_mail',array(&$haet_mail, 'style_mail'),12,1);
+if ( class_exists("Haet_Mail") ) {
+    add_filter('wp_mail',array(Haet_Mail(), 'style_mail'),12,1);
 
-    add_action( 'admin_menu', array(&$haet_mail, 'admin_page'),20);
-    add_action( 'admin_enqueue_scripts', array(&$haet_mail, 'admin_page_scripts_and_styles'));
+    add_action( 'admin_menu', array(Haet_Mail(), 'admin_page'),20);
+    add_action( 'admin_enqueue_scripts', array(Haet_Mail(), 'admin_page_scripts_and_styles'));
 
-    add_action( 'wp_ajax_haet_mail_send_test', array(&$haet_mail, 'send_test') );
+    add_action( 'wp_ajax_haet_mail_send_test', array(Haet_Mail(), 'send_test') );
 }
 
 
 
 
 function haet_mail_init(){
-    if(!isset($haet_mail)) 
-        $haet_mail = new haet_mail();
-    $haet_mail->init();
+    Haet_Mail()->init();
 }
 register_activation_hook( __FILE__, 'haet_mail_init');
 
