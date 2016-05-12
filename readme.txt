@@ -3,7 +3,7 @@ Contributors: haet
 Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7
 Requires at least: 3.9
 Tested up to: 4.5.2
-Stable tag: 2.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Currently supported are
 
 [more about WP HTML Mail](http://wp-html-mail.com)
 
-Read more about the [WooCommerce AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/)
+Read more about the [WooCommerce AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/) with Drag & Drop MailBuilder
 
 Read more about the [Easy Digital Downloads AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-easy-digital-downloads/)
 
@@ -61,6 +61,9 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.0.1 =
+* Fixed a bug causing Email sender not beeing set
 
 = 2.0 = 
 * Added Drag&Drop Mailbuilder to customize email content
