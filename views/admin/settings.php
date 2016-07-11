@@ -1,5 +1,6 @@
-
-
+<?php if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+} ?>
 <h2 class="nav-tab-wrapper">
 <?php
 	foreach( $tabs as $el => $name ){
@@ -115,41 +116,34 @@
 									<label for="haet_mailheaderfont"><?php _e('Font','haet_mail'); ?></label>
 								</th>
 								<td>
-									<select  id="haet_mailheaderfont" name="haet_mail_theme[headerfont]">
-										<?php foreach ($fonts as $font => $display_name) :?>
-											<option value="<?php echo $font; ?>" <?php echo ($theme_options['headerfont']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
-										<?php endforeach; ?>
-									</select>
-									
-									<select  id="haet_mailheaderfontsize" name="haet_mail_theme[headerfontsize]">
-										<?php for ($fontsize=12; $fontsize<=50; $fontsize++) :?>
-											<option value="<?php echo $fontsize; ?>" <?php echo ($theme_options['headerfontsize']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
-										<?php endfor; ?>
-									</select>
-
-									<input type="text" class="color" id="haet_mailheadercolor" name="haet_mail_theme[headercolor]" value="<?php echo $theme_options['headercolor']; ?>">
-
-									<input type="hidden" name="haet_mail_theme[headerbold]" value="0">
-									<input type="checkbox" id="haet_mailheaderbold" name="haet_mail_theme[headerbold]" value="1" <?php echo ($theme_options['headerbold']==1?'checked':''); ?>>
-									<label for="haet_mailheaderbold"><?php _e('Bold','haet_mail'); ?></label>
-									
-									&nbsp;&nbsp; 
-									
-									<input type="hidden" name="haet_mail_theme[headeritalic]" value="0">
-									<input type="checkbox" id="haet_mailheaderitalic" name="haet_mail_theme[headeritalic]" value="1" <?php echo ($theme_options['headeritalic']==1?'checked':''); ?>>
-									<label for="haet_mailheaderitalic"><?php _e('Italic','haet_mail'); ?></label>
-								</td>
-							</tr>
-							<tr>
-								<th scope="row">
-									<label for="haet_mailheaderalign"><?php _e('Alignment','haet_mail'); ?></label>
-								</th>
-								<td>
-									<select  id="haet_mailheaderalign" name="haet_mail_theme[headeralign]">
-										<option value="left" <?php echo ($theme_options['headeralign']=="left"?"selected":""); ?>><?php _e('Left','haet_mail'); ?></option>
-										<option value="center" <?php echo ($theme_options['headeralign']=="center"?"selected":""); ?>><?php _e('Center','haet_mail'); ?></option>
-										<option value="right" <?php echo ($theme_options['headeralign']=="right"?"selected":""); ?>><?php _e('Right','haet_mail'); ?></option>
-									</select>
+									<?php 
+										Haet_Mail()->font_toolbar( array(
+											'font'	=>	array(
+												'name'	=>	'haet_mail_theme[headerfont]',
+												'value'	=>	$theme_options['headerfont']
+												),
+											'fontsize'	=>	array(
+												'name'	=>	'haet_mail_theme[headerfontsize]',
+												'value'	=>	$theme_options['headerfontsize']
+												),
+											'color'	=>	array(
+												'name'	=>	'haet_mail_theme[headercolor]',
+												'value'	=>	$theme_options['headercolor']
+												),
+											'bold'	=>	array(
+												'name'	=>	'haet_mail_theme[headerbold]',
+												'value'	=>	$theme_options['headerbold']
+												),
+											'italic'	=>	array(
+												'name'	=>	'haet_mail_theme[headeritalic]',
+												'value'	=>	$theme_options['headeritalic']
+												),
+											'align'	=>	array(
+												'name'	=>	'haet_mail_theme[headeralign]',
+												'value'	=>	$theme_options['headeralign']
+												),
+											) );
+									?>
 								</td>
 							</tr>
 						</tbody>
@@ -174,35 +168,34 @@
 									<label for="haet_mailheadlinefont"><?php _e('Headline Font','haet_mail'); ?></label>
 								</th>
 								<td>
-									<select  id="haet_mailheadlinefont" name="haet_mail_theme[headlinefont]">
-										<?php foreach ($fonts as $font => $display_name) :?>
-											<option value="<?php echo $font; ?>" <?php echo ($theme_options['headlinefont']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
-										<?php endforeach; ?>
-									</select>
-									
-									<select  id="haet_mailheadlinefontsize" name="haet_mail_theme[headlinefontsize]">
-										<?php for ($fontsize=12; $fontsize<=50; $fontsize++) :?>
-											<option value="<?php echo $fontsize; ?>" <?php echo ($theme_options['headlinefontsize']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
-										<?php endfor; ?>
-									</select>
-
-									<select  id="haet_mailheadlinealign" name="haet_mail_theme[headlinealign]">
-										<option value="left" <?php echo ($theme_options['headlinealign']=="left"?"selected":""); ?>><?php _e('Left','haet_mail'); ?></option>
-										<option value="center" <?php echo ($theme_options['headlinealign']=="center"?"selected":""); ?>><?php _e('Center','haet_mail'); ?></option>
-										<option value="right" <?php echo ($theme_options['headlinealign']=="right"?"selected":""); ?>><?php _e('Right','haet_mail'); ?></option>
-									</select>
-
-									<input type="text" class="color" id="haet_mailheadlinecolor" name="haet_mail_theme[headlinecolor]" value="<?php echo $theme_options['headlinecolor']; ?>">
-
-									<input type="hidden" name="haet_mail_theme[headlinebold]" value="0">
-									<input type="checkbox" id="haet_mailheadlinebold" name="haet_mail_theme[headlinebold]" value="1" <?php echo ($theme_options['headlinebold']==1?'checked':''); ?>>
-									<label for="haet_mailheadlinebold"><?php _e('Bold','haet_mail'); ?></label>
-									
-									&nbsp;&nbsp; 
-									
-									<input type="hidden" name="haet_mail_theme[headlineitalic]" value="0">
-									<input type="checkbox" id="haet_mailheadlineitalic" name="haet_mail_theme[headlineitalic]" value="1" <?php echo ($theme_options['headlineitalic']==1?'checked':''); ?>>
-									<label for="haet_mailheadlineitalic"><?php _e('Italic','haet_mail'); ?></label>
+									<?php 
+										Haet_Mail()->font_toolbar( array(
+											'font'	=>	array(
+												'name'	=>	'haet_mail_theme[headlinefont]',
+												'value'	=>	$theme_options['headlinefont']
+												),
+											'fontsize'	=>	array(
+												'name'	=>	'haet_mail_theme[headlinefontsize]',
+												'value'	=>	$theme_options['headlinefontsize']
+												),
+											'color'	=>	array(
+												'name'	=>	'haet_mail_theme[headlinecolor]',
+												'value'	=>	$theme_options['headlinecolor']
+												),
+											'bold'	=>	array(
+												'name'	=>	'haet_mail_theme[headlinebold]',
+												'value'	=>	$theme_options['headlinebold']
+												),
+											'italic'	=>	array(
+												'name'	=>	'haet_mail_theme[headlineitalic]',
+												'value'	=>	$theme_options['headlineitalic']
+												),
+											'align'	=>	array(
+												'name'	=>	'haet_mail_theme[headlinealign]',
+												'value'	=>	$theme_options['headlinealign']
+												),
+											) );
+									?>
 								</td>
 							</tr>
 							<tr>
@@ -210,35 +203,34 @@
 									<label for="haet_mailsubheadlinefont"><?php _e('Subsubheadline Font','haet_mail'); ?></label>
 								</th>
 								<td>
-									<select  id="haet_mailsubheadlinefont" name="haet_mail_theme[subheadlinefont]">
-										<?php foreach ($fonts as $font => $display_name) :?>
-											<option value="<?php echo $font; ?>" <?php echo ($theme_options['subheadlinefont']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
-										<?php endforeach; ?>
-									</select>
-									
-									<select  id="haet_mailsubheadlinefontsize" name="haet_mail_theme[subheadlinefontsize]">
-										<?php for ($fontsize=12; $fontsize<=50; $fontsize++) :?>
-											<option value="<?php echo $fontsize; ?>" <?php echo ($theme_options['subheadlinefontsize']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
-										<?php endfor; ?>
-									</select>
-
-									<select  id="haet_mailsubheadlinealign" name="haet_mail_theme[subheadlinealign]">
-										<option value="left" <?php echo ($theme_options['subheadlinealign']=="left"?"selected":""); ?>><?php _e('Left','haet_mail'); ?></option>
-										<option value="center" <?php echo ($theme_options['subheadlinealign']=="center"?"selected":""); ?>><?php _e('Center','haet_mail'); ?></option>
-										<option value="right" <?php echo ($theme_options['subheadlinealign']=="right"?"selected":""); ?>><?php _e('Right','haet_mail'); ?></option>
-									</select>
-
-									<input type="text" class="color" id="haet_mailsubheadlinecolor" name="haet_mail_theme[subheadlinecolor]" value="<?php echo $theme_options['subheadlinecolor']; ?>">
-
-									<input type="hidden" name="haet_mail_theme[subheadlinebold]" value="0">
-									<input type="checkbox" id="haet_mailsubheadlinebold" name="haet_mail_theme[subheadlinebold]" value="1" <?php echo ($theme_options['subheadlinebold']==1?'checked':''); ?>>
-									<label for="haet_mailsubheadlinebold"><?php _e('Bold','haet_mail'); ?></label>
-									
-									&nbsp;&nbsp; 
-									
-									<input type="hidden" name="haet_mail_theme[subheadlineitalic]" value="0">
-									<input type="checkbox" id="haet_mailsubheadlineitalic" name="haet_mail_theme[subheadlineitalic]" value="1" <?php echo ($theme_options['subheadlineitalic']==1?'checked':''); ?>>
-									<label for="haet_mailsubheadlineitalic"><?php _e('Italic','haet_mail'); ?></label>
+									<?php 
+										Haet_Mail()->font_toolbar( array(
+											'font'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlinefont]',
+												'value'	=>	$theme_options['subheadlinefont']
+												),
+											'fontsize'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlinefontsize]',
+												'value'	=>	$theme_options['subheadlinefontsize']
+												),
+											'color'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlinecolor]',
+												'value'	=>	$theme_options['subheadlinecolor']
+												),
+											'bold'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlinebold]',
+												'value'	=>	$theme_options['subheadlinebold']
+												),
+											'italic'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlineitalic]',
+												'value'	=>	$theme_options['subheadlineitalic']
+												),
+											'align'	=>	array(
+												'name'	=>	'haet_mail_theme[subheadlinealign]',
+												'value'	=>	$theme_options['subheadlinealign']
+												),
+											) );
+									?>
 								</td>
 							</tr>
 							<tr>
@@ -246,35 +238,34 @@
 									<label for="haet_mailtextfont"><?php _e('Content Font','haet_mail'); ?></label>
 								</th>
 								<td>
-									<select  id="haet_mailtextfont" name="haet_mail_theme[textfont]">
-										<?php foreach ($fonts as $font => $display_name) :?>
-											<option value="<?php echo $font; ?>" <?php echo ($theme_options['textfont']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
-										<?php endforeach; ?>
-									</select>
-									
-									<select  id="haet_mailtextfontsize" name="haet_mail_theme[textfontsize]">
-										<?php for ($fontsize=12; $fontsize<=50; $fontsize++) :?>
-											<option value="<?php echo $fontsize; ?>" <?php echo ($theme_options['textfontsize']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
-										<?php endfor; ?>
-									</select>
-									
-									<select  id="haet_mailtextalign" name="haet_mail_theme[textalign]">
-										<option value="left" <?php echo ($theme_options['textalign']=="left"?"selected":""); ?>><?php _e('Left','haet_mail'); ?></option>
-										<option value="center" <?php echo ($theme_options['textalign']=="center"?"selected":""); ?>><?php _e('Center','haet_mail'); ?></option>
-										<option value="right" <?php echo ($theme_options['textalign']=="right"?"selected":""); ?>><?php _e('Right','haet_mail'); ?></option>
-									</select>
-
-									<input type="text" class="color" id="haet_mailtextcolor" name="haet_mail_theme[textcolor]" value="<?php echo $theme_options['textcolor']; ?>">
-
-									<input type="hidden" name="haet_mail_theme[textbold]" value="0">
-									<input type="checkbox" id="haet_mailtextbold" name="haet_mail_theme[textbold]" value="1" <?php echo ($theme_options['textbold']==1?'checked':''); ?>>
-									<label for="haet_mailtextbold"><?php _e('Bold','haet_mail'); ?></label>
-									
-									&nbsp;&nbsp; 
-									
-									<input type="hidden" name="haet_mail_theme[textitalic]" value="0">
-									<input type="checkbox" id="haet_mailtextitalic" name="haet_mail_theme[textitalic]" value="1" <?php echo ($theme_options['textitalic']==1?'checked':''); ?>>
-									<label for="haet_mailtextitalic"><?php _e('Italic','haet_mail'); ?></label>
+									<?php 
+										Haet_Mail()->font_toolbar( array(
+											'font'	=>	array(
+												'name'	=>	'haet_mail_theme[textfont]',
+												'value'	=>	$theme_options['textfont']
+												),
+											'fontsize'	=>	array(
+												'name'	=>	'haet_mail_theme[textfontsize]',
+												'value'	=>	$theme_options['textfontsize']
+												),
+											'color'	=>	array(
+												'name'	=>	'haet_mail_theme[textcolor]',
+												'value'	=>	$theme_options['textcolor']
+												),
+											'bold'	=>	array(
+												'name'	=>	'haet_mail_theme[textbold]',
+												'value'	=>	$theme_options['textbold']
+												),
+											'italic'	=>	array(
+												'name'	=>	'haet_mail_theme[textitalic]',
+												'value'	=>	$theme_options['textitalic']
+												),
+											'align'	=>	array(
+												'name'	=>	'haet_mail_theme[textalign]',
+												'value'	=>	$theme_options['textalign']
+												),
+											) );
+									?>
 								</td>
 							</tr>
 							<tr>
@@ -282,17 +273,22 @@
 									<label for="haet_mailtextfont"><?php _e('Link styling','haet_mail'); ?></label>
 								</th>
 								<td>
-									<input type="text" class="color" id="haet_maillinkcolor" name="haet_mail_theme[linkcolor]" value="<?php echo $theme_options['linkcolor']; ?>">
-
-									<input type="hidden" name="haet_mail_theme[linkbold]" value="0">
-									<input type="checkbox" id="haet_maillinkbold" name="haet_mail_theme[linkbold]" value="1" <?php echo ($theme_options['linkbold']==1?'checked':''); ?>>
-									<label for="haet_maillinkbold"><?php _e('Bold','haet_mail'); ?></label>
-									
-									&nbsp;&nbsp; 
-									
-									<input type="hidden" name="haet_mail_theme[linkunderline]" value="0">
-									<input type="checkbox" id="haet_maillinkunderline" name="haet_mail_theme[linkunderline]" value="1" <?php echo ($theme_options['linkunderline']==1?'checked':''); ?>>
-									<label for="haet_maillinkunderline"><?php _e('Underline','haet_mail'); ?></label>
+									<?php 
+										Haet_Mail()->font_toolbar( array(
+											'color'	=>	array(
+												'name'	=>	'haet_mail_theme[linkcolor]',
+												'value'	=>	$theme_options['linkcolor']
+												),
+											'bold'	=>	array(
+												'name'	=>	'haet_mail_theme[linkbold]',
+												'value'	=>	$theme_options['linkbold']
+												),
+											'italic'	=>	array(
+												'name'	=>	'haet_mail_theme[linkitalic]',
+												'value'	=>	$theme_options['linkitalic']
+												),
+											) );
+									?>
 								</td>
 							</tr>
 						</tbody>

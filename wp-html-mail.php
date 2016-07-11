@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Use custom HTML mail templates for your WordPress mails
-Version: 2.0.2
+Version: 2.1
 Author: Hannes Etzelstorfer
 Author URI: http://etzelstorfer.com/en/
 License: GPLv2 or later
@@ -11,6 +11,9 @@ License: GPLv2 or later
 
 /*  Copyright 2016 Hannes Etzelstorfer (email : hannes@etzelstorfer.com) */
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 
 define( 'HAET_MAIL_PATH', plugin_dir_path(__FILE__) );
 define( 'HAET_MAIL_URL', plugin_dir_url(__FILE__) );

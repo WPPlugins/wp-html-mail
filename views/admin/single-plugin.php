@@ -1,4 +1,6 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+} 
 $is_installed = is_plugin_active($plugin['file']);
 $is_bridge_installed = class_exists($plugin['class']);
 ?>

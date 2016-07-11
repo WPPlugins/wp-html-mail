@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
 
 final class Haet_Mail {
 	
@@ -410,15 +410,9 @@ final class Haet_Mail {
 	}
 
 	function inline_css($html){
-		$style_start = stripos($html,'<style');
-		$style_start = stripos($html,'>',$style_start)+1;
-		$style_end = stripos($html,'</style>',$style_start);
-		$css = substr($html, $style_start, $style_end-$style_start);
 		require_once(HAET_MAIL_PATH.'/vendor/autoload.php');
 		$cssToInlineStyles = new TijsVerkoyen\CssToInlineStyles\CssToInlineStyles();
-		$cssToInlineStyles->setHTML($html);
-		$cssToInlineStyles->setCSS($css);
-		return $cssToInlineStyles->convert();
+		return $cssToInlineStyles->convert($html);
 	}
 
 
@@ -437,8 +431,75 @@ final class Haet_Mail {
 		return $url.'&tab='.$tab;
 	}
 
-	
+	private function field_name_to_id( $name ){
+		return str_replace( '[', '_', str_replace( ']', '_', $name ) );
+	}
 
+
+	public function font_toolbar( $fields ){
+		?>
+		<div class="haet-font-tollbar">
+		<?php
+		foreach ($fields as $type => $field) {
+			if( is_array( $field ) ){
+				switch ( $type ) {
+					case 'font':
+						$fonts = $this->get_fonts();
+						?>
+						<select  id="<?php echo $this->field_name_to_id( $field['name'] ); ?>" name="<?php echo $field['name']; ?>">
+							<?php foreach ($fonts as $font => $display_name) :?>
+								<option value="<?php echo $font; ?>" <?php echo ($field['value']==$font?'selected':''); ?>><?php echo $display_name; ?></option>		
+							<?php endforeach; ?>
+						</select>
+						<?php
+						break;
+					case 'fontsize':
+						?>
+						<select  id="<?php echo $this->field_name_to_id( $field['name'] ); ?>" name="<?php echo $field['name']; ?>">
+							<?php for ($fontsize=11; $fontsize<=50; $fontsize++) :?>
+								<option value="<?php echo $fontsize; ?>" <?php echo ($field['value']==$fontsize?'selected':''); ?>><?php echo $fontsize; ?>px</option>		
+							<?php endfor; ?>
+						</select>
+						<?php
+						break;
+					case 'color':
+						?>
+						<input type="text" class="color" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>" name="<?php echo $field['name']; ?>" value="<?php echo $field['value']; ?>">
+						<?php
+						break;
+					case 'bold':
+						?>
+						<input type="hidden" name="<?php echo $field['name']; ?>" value="0">
+						<input type="checkbox" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>" class="haet-toggle" name="<?php echo $field['name']; ?>" value="1" <?php echo ($field['value']==1?'checked':''); ?>>
+						<label for="<?php echo $this->field_name_to_id( $field['name'] ); ?>"><span class="dashicons dashicons-editor-bold"></span></label>
+						<?php
+						break;
+					case 'italic':
+						?>
+						<input type="hidden" name="<?php echo $field['name']; ?>" value="0">
+						<input type="checkbox" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>" class="haet-toggle" name="<?php echo $field['name']; ?>" value="1" <?php echo ($field['value']==1?'checked':''); ?>>
+						<label for="<?php echo $this->field_name_to_id( $field['name'] ); ?>"><span class="dashicons dashicons-editor-italic"></span></label>
+						<?php
+						break;
+					case 'align':
+						?>
+						<input type="radio" name="<?php echo $field['name']; ?>" class="haet-toggle" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>_left" value="left" <?php echo ($field['value']=="left"?"checked":""); ?>>
+						<label for="<?php echo $this->field_name_to_id( $field['name'] ); ?>_left"><span class="dashicons dashicons-editor-alignleft"></span></label>
+
+						<input type="radio" name="<?php echo $field['name']; ?>" class="haet-toggle" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>_center" value="center" <?php echo ($field['value']=="center"?"checked":""); ?>>
+						<label for="<?php echo $this->field_name_to_id( $field['name'] ); ?>_center"><span class="dashicons dashicons-editor-aligncenter"></span></label>
+
+						<input type="radio" name="<?php echo $field['name']; ?>" class="haet-toggle" id="<?php echo $this->field_name_to_id( $field['name'] ); ?>_right" value="right" <?php echo ($field['value']=="right"?"checked":""); ?>>
+						<label for="<?php echo $this->field_name_to_id( $field['name'] ); ?>_right"><span class="dashicons dashicons-editor-alignright"></span></label>
+						<?php
+						break;
+				}
+			}
+		}
+		?>
+		</div>
+		<?php
+	}
 }
 
 function Haet_Mail()

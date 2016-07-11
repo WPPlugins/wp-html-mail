@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
 
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-ninja-forms.php';

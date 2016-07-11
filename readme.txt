@@ -3,7 +3,7 @@ Contributors: haet
 Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7
 Requires at least: 3.9
 Tested up to: 4.5.2
-Stable tag: 2.0.2
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,11 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.1 =
+* Updated inline css library
+* Improved font toolbar
+
 
 = 2.0.2 =
 * Updated german translation

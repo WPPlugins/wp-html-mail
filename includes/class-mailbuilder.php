@@ -1,4 +1,4 @@
-<?php
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
 require_once HAET_MAIL_PATH . 'includes/class-contenttype.php';
 require_once HAET_MAIL_PATH . 'includes/class-contenttype-text.php';
 require_once HAET_MAIL_PATH . 'includes/class-contenttype-twocol.php';
@@ -213,6 +213,7 @@ final class Haet_Mail_Builder
                 wp_enqueue_style( 'wp-color-picker' );
                 wp_enqueue_script('haet_mailbuilder_js',  HAET_MAIL_URL.'/js/mailbuilder.js', array( 'wp-color-picker', 'jquery-ui-dialog', 'jquery-ui-sortable', 'jquery'),false, true);
                 wp_enqueue_style('haet_mailbuilder_css',  HAET_MAIL_URL.'/css/mailbuilder.css');
+                wp_enqueue_style('haet_mail_admin_style',  HAET_MAIL_URL.'/css/style.css');
 
                 $enqueue_data = array(
                         'translations'  =>  array(),
