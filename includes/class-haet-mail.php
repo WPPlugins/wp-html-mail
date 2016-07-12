@@ -12,9 +12,6 @@ final class Haet_Mail {
 		return self::$instance;
 	}
 
-	function init() {
-		$this->get_options();
-	}
 
 	function __construct(){
 		add_action( 'plugins_loaded', 'Haet_Sender_Plugin::hook_plugins' );
@@ -173,6 +170,7 @@ final class Haet_Mail {
 			<br>
 			<br>
 			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ';
+
 		$demo_content = apply_filters( 'haet_mail_demo_content' , $demo_content, $options, $plugin_options, $tab );
 		if( isset( $sender_plugin ) )
 			$demo_content = $sender_plugin->modify_content($demo_content);
@@ -427,7 +425,8 @@ final class Haet_Mail {
 	}
 
 	function get_tab_url($tab) {
-		$url = get_admin_url(null,'options-general.php?page=wp-html-mail');//$_SERVER['REQUEST_URI'];
+		$url_array = explode('?', $_SERVER['REQUEST_URI'], 2);
+		$url = $url_array[0] . '?page=wp-html-mail';
 		return $url.'&tab='.$tab;
 	}
 
