@@ -312,7 +312,7 @@ final class Haet_Mail {
 		}
 
 		if ( $use_template )
-			add_filter('wp_mail_content_type',array($this, 'set_mail_content_type'));
+			add_filter('wp_mail_content_type',array($this, 'set_mail_content_type'),20);
 
 		// Field values in Ninja Forms and of course also in other plugins are encoded and otherwise not suitable for subjects
 		$email['subject'] = html_entity_decode( $email['subject'] );
