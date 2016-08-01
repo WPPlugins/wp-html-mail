@@ -1,9 +1,9 @@
 === WP HTML MAIL ===
 Contributors: haet
-Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7
+Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
 Tested up to: 4.5.3
-Stable tag: 2.1.1
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ Currently supported are
 * Contact Form 7
 * WooCommerce (pro)
 * Easy Digital Downloads (pro)
+
+Works with many SMTP plugins as well as [wpMandrill](https://wordpress.org/plugins/wpmandrill/).
 
 [more about WP HTML Mail](http://wp-html-mail.com)
 
@@ -54,13 +56,16 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 == Screenshots ==
 
-1. Customize mail sender
-2. easily change colors with colorpicker 
-3. append you contact details to the mail footer
-4. change font settings
+1. WooCommerce Demo
+2. Use text or image header
+3. set global font settings
+4. append you contact details to the mail footer
 
 
 == Changelog ==
+
+= 2.2 =
+Works with wpMandrill now
 
 = 2.1.1 =
 * Plugin can be used by Non-Admins now [see here](http://etzelstorfer.com/en/enable-email-customization-for-woocommerce-shop-managers/)

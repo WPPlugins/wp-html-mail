@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Use custom HTML mail templates for your WordPress mails
-Version: 2.1.1
+Version: 2.2
 Author: Hannes Etzelstorfer
 Author URI: http://etzelstorfer.com/en/
 License: GPLv2 or later
@@ -28,7 +28,10 @@ load_plugin_textdomain('haet_mail', false, dirname( plugin_basename( __FILE__ ) 
 
 //Actions and Filters	
 if ( class_exists("Haet_Mail") ) {
-    add_filter('wp_mail',array(Haet_Mail(), 'style_mail'),12,1);
+    if(is_plugin_active( 'wpmandrill/wpmandrill.php' ))
+        add_filter( 'mandrill_payload', array(Haet_Mail(), 'style_mail_wpmandrill') );
+    else
+        add_filter( 'wp_mail',array(Haet_Mail(), 'style_mail'),12,1);
 
     add_action( 'admin_menu', array(Haet_Mail(), 'admin_page'),20);
     add_action( 'admin_enqueue_scripts', array(Haet_Mail(), 'admin_page_scripts_and_styles'));

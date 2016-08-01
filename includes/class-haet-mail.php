@@ -14,7 +14,7 @@ final class Haet_Mail {
 
 
 	function __construct(){
-		add_action( 'plugins_loaded', 'Haet_Sender_Plugin::hook_plugins' );
+		add_action( 'plugins_loaded', 'Haet_Sender_Plugin::hook_plugins', 30 );
 	}
 	
 	
@@ -36,7 +36,7 @@ final class Haet_Mail {
 		wp_die();
 	}
 
-	function get_default_theme_options() {
+	function get_default_theme_options() {	
 		return array(
             'background'			=>	'#F0F0F0',
             'contentbackground'		=>	'#FFFFFF',
@@ -75,6 +75,7 @@ final class Haet_Mail {
             'textcolor'				=>	'#333333',
             'linkcolor'				=>	'#777777',
             'linkbold'				=>	0,
+            'linkitalic'			=>	0,
             'linkunderline'			=>	1,
             'footer'				=> 	'<p>Sample Footer text: &copy; 2015 Acme, Inc.</p><p><strong>Acme, Inc.</strong></p><p>123 Main St.<br>Springfield, MA 12345<br><a href="http://www.acme-inc.com">www.acme-inc.com</a></p>',
             'footerlink'			=>	1,
@@ -261,70 +262,74 @@ final class Haet_Mail {
 	}
 
 
-	function style_mail($vars){
+	function style_mail($email){
 		$options = $this->get_options();
 		$theme_options = $this->get_theme_options('default');
 		$template = $this->get_template($theme_options);
-		extract($vars);
   
-		$sender_plugin = Haet_Sender_Plugin::detect_plugin($vars);
+		$sender_plugin = Haet_Sender_Plugin::detect_plugin($email);
 		if(!$sender_plugin)
 			$use_template = true;
 		else
 			$use_template = $sender_plugin->use_template();
 
-		//$message.='<pre>=====POST:'.print_r($_POST,true).'</pre>';
-		// $message.='SENDER-PLUGIN: <pre>'.print_r($sender_plugin,true).'</pre><br>';
-		// $message.='ACTIVE-PLUGINS: <pre>'.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'</pre><br>';
+		// $email['message'].='<pre>=====POST:'.print_r($_POST,true).'</pre>';
+		// $email['message'].='SENDER-PLUGIN: <pre>'.print_r($sender_plugin,true).'</pre><br>';
+		// $email['message'].='ACTIVE-PLUGINS: <pre>'.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'</pre><br>';
 
-		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array('to' => $to, 'subject' => $subject, 'message' => $message, 'headers' => $headers, 'attachments' => $attachments, 'sender_plugin' => ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
+		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array('to' => $email['to'], 'subject' => $email['subject'], 'message' => $email['message'], 'headers' => $email['headers'], 'attachments' => $email['attachments'], 'sender_plugin' => ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
 
 
 		if($use_template){
-			$message = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $message); //replace links like <http://... with <a href="http://..."
+			$email['message'] = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $email['message']); //replace links like <http://... with <a href="http://..."
 			if( $sender_plugin ){
-				$message = $sender_plugin->modify_content($message);
+				$email['message'] = $sender_plugin->modify_content($email['message']);
 				$template = $sender_plugin->modify_template($template);
 			}else{
-				$message = wpautop($message);
+				$email['message'] = wpautop($email['message']);
 			}
 
-	        $message = str_replace('{#mailcontent#}',$message,$template);
+	        $email['message'] = str_replace('{#mailcontent#}',$email['message'],$template);
 
-			$message = str_replace('{#mailsubject#}',$subject,$message);
+			$email['message'] = str_replace('{#mailsubject#}',$email['subject'],$email['message']);
 
-			$message = stripslashes(str_replace('\\&quot;','',$message));
+			$email['message'] = stripslashes(str_replace('\\&quot;','',$email['message']));
 
 			if( isset($sender_plugin) ){
-				$message = $sender_plugin->modify_styled_mail($message);
-				$message = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $message);
+				$email['message'] = $sender_plugin->modify_styled_mail($email['message']);
+				$email['message'] = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $email['message']);
 			}
-			$message = $this->inline_css($message);
+			$email['message'] = $this->inline_css($email['message']);
 
-			$has_html_header=false;
-	        if( is_array($headers) ){
-	        	foreach ($headers as $header) {
-	        		if(stripos($header,'text/html'))
-	        			$has_html_header=true;
-	        	}
-	        }
-	        if(!$has_html_header) {
-	            $headers .= "\r\nContent-Type: text/html; charset=".get_bloginfo( 'charset' ).";\r\n";
-	        }
-	    }
+		}
 		
 		$use_sender = !$sender_plugin || $sender_plugin->use_sender();
-		$use_sender = apply_filters( 'haet_mail_use_sender', $use_sender, array($to, $subject, $message, $headers, $attachments, ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
-		if ($use_sender){
+		$use_sender = apply_filters( 'haet_mail_use_sender', $use_sender, array('to' => $email['to'], 'subject' => $email['subject'], 'message' => $email['message'], 'headers' => $email['headers'], 'attachments' => $email['attachments'], 'sender_plugin' => ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
+
+		if ( $use_sender ){
 			add_filter( 'wp_mail_from', array($this,'set_mail_from_address'), 100 );
 			add_filter( 'wp_mail_from_name', array($this,'set_mail_sender_name'), 100 );
 		}
 
+		if ( $use_template )
+			add_filter('wp_mail_content_type',array($this, 'set_mail_content_type'));
+
 		// Field values in Ninja Forms and of course also in other plugins are encoded and otherwise not suitable for subjects
-		$subject = html_entity_decode( $subject );
-		return compact( 'to', 'subject', 'message', 'headers', 'attachments' );
+		$email['subject'] = html_entity_decode( $email['subject'] );
+		return $email;
 	}
 	
+	function style_mail_wpmandrill($email){
+		$email['message'] = $email['html'];
+		$email = $this->style_mail( $email );
+		$email['html'] = $email['message'];
+		return $email;
+	}
+
+	function set_mail_content_type(){
+		return "text/html";
+	}
+
 	function set_mail_sender_name($name){ 
 		$options = $this->get_options();
 		$sender = $options['fromname']; 	
