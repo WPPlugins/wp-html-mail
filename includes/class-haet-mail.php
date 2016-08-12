@@ -32,7 +32,9 @@ final class Haet_Mail {
 	function send_test() {
 		$email = $_POST['email'];
 		echo $email;		
-		wp_mail( $email, 'WP HTML mail - TEST', '<h1>Lorem ipsum dolor sit amet</h1>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.<br><br>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ');
+		wp_mail( $email, 'WP HTML mail - TEST', '<h1>Lorem ipsum dolor sit amet</h1>
+			<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed <a href="#">diam nonumy</a> eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.<br>Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+			<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</p>');
 		wp_die();
 	}
 
@@ -167,10 +169,8 @@ final class Haet_Mail {
 			$template = $sender_plugin->modify_template($template);
 
 		$demo_content = '<h1>Lorem ipsum dolor sit amet</h1>
-			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed <a href="#">diam nonumy</a> eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-			<br>
-			<br>
-			Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ';
+			<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed <a href="#">diam nonumy</a> eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.<br>Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+			<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</p>';
 
 		$demo_content = apply_filters( 'haet_mail_demo_content' , $demo_content, $options, $plugin_options, $tab );
 		if( isset( $sender_plugin ) )
@@ -316,6 +316,7 @@ final class Haet_Mail {
 
 		// Field values in Ninja Forms and of course also in other plugins are encoded and otherwise not suitable for subjects
 		$email['subject'] = html_entity_decode( $email['subject'] );
+
 		return $email;
 	}
 	
@@ -415,7 +416,8 @@ final class Haet_Mail {
 	function inline_css($html){
 		require_once(HAET_MAIL_PATH.'/vendor/autoload.php');
 		$cssToInlineStyles = new TijsVerkoyen\CssToInlineStyles\CssToInlineStyles();
-		return $cssToInlineStyles->convert($html);
+		return str_replace( '<br></br>', '<br>', $cssToInlineStyles->convert($html) );
+		// a bug in CSS to Inline Styles library https://github.com/tijsverkoyen/CssToInlineStyles/issues/144
 	}
 
 

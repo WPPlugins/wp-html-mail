@@ -320,11 +320,13 @@ final class Haet_Mail_Builder
         $mailbuilder_json = get_post_meta( $email_id, 'mailbuilder_json', true );
         $mailbuilder_array = json_decode( $mailbuilder_json );
         if ( $mailbuilder_array != null ):
+            echo '<!--mailbuilder-content-start-->';
             foreach ( $mailbuilder_array as $element_content ):
                 $content_element = Haet_Mail_Builder()->get_contenttype_object( $element_content->type, $email_name );
                 if( $content_element )
                     $content_element->print_content( $element_content, $settings );
             endforeach;
+            echo '<!--mailbuilder-content-end-->';
         endif;
     }
 }

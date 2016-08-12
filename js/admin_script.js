@@ -53,7 +53,7 @@ haet_mail.switch_edit_mode = function(){
 	var $ = jQuery;
 	if( $("input[name='haet_mail_plugins\[woocommerce\]\[edit_mode\]']:checked").val() == 'mailbuilder' ){
 		$('.haet-mail-woocommerce-mailbuilder').slideDown(400);
-		$('.haet-mail-woocommerce-global-template').slideUp(400);
+		$('.haet-mail-woocommerce-global-template').not('.has-addon-emails').slideUp(400);
 	}else{
 		$('.haet-mail-woocommerce-global-template').slideDown(400);
 		$('.haet-mail-woocommerce-mailbuilder').slideUp(400);
