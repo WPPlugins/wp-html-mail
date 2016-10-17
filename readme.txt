@@ -2,12 +2,12 @@
 Contributors: haet
 Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
-Tested up to: 4.6
-Stable tag: 2.2.2
+Tested up to: 4.6.1
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Beautiful responsive HTML mails, fully customizable without any coding knowledge
+Beautiful responsive WordPress emails, fully customizable without any coding knowledge. 
 
 == Description ==
 Beautiful responsive HTML mails, fully customizable without any coding knowledge 
@@ -41,11 +41,9 @@ Webclients do not override your styles, because we move all style definitions to
 
 = Credits =
 
-Thanks to Julie Ng for the great "Antwort" responsive email layout
-[Antwort on Github](https://github.com/InterNations/antwort)
-
-Thanks to Tijs Verkoyen for his CSS-to-inline-styles PHP library
-[CssToInlineStyles on Github](https://github.com/tijsverkoyen/CssToInlineStyles)
+* Thanks to Julie Ng for the great "Antwort" responsive email layout [Antwort on Github](https://github.com/InterNations/antwort)
+* Thanks to Tijs Verkoyen for his CSS-to-inline-styles PHP library [CssToInlineStyles on Github](https://github.com/tijsverkoyen/CssToInlineStyles)
+* Thanks to [@gablau](https://profiles.wordpress.org/gablau/) for the italian translation [Github](https://github.com/gablau)
 
 = > Want to get notified about new features and updates? =
 [Follow me on twitter](https://twitter.com/intent/user?screen_name=h_etzelstorfer)
@@ -63,6 +61,10 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.2.3 =
+* Updated italian translation
+* Improved some WooCommerce features
 
 = 2.2.1 =
 * Fixed a bug causing double line breaks
