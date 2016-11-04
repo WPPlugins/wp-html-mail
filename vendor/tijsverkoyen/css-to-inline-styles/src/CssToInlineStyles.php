@@ -7,10 +7,20 @@ use Symfony\Component\CssSelector\CssSelectorConverter;
 use Symfony\Component\CssSelector\Exception\ExceptionInterface;
 use TijsVerkoyen\CssToInlineStyles\Css\Processor;
 use TijsVerkoyen\CssToInlineStyles\Css\Property\Processor as PropertyProcessor;
+use TijsVerkoyen\CssToInlineStyles\Css\Rule\Processor as RuleProcessor;
 use TijsVerkoyen\CssToInlineStyles\Css\Rule\Rule;
 
 class CssToInlineStyles
 {
+    private $cssConverter;
+
+    public function __construct()
+    {
+        if (class_exists('Symfony\Component\CssSelector\CssSelectorConverter')) {
+            $this->cssConverter = new CssSelectorConverter();
+        }
+    }
+
     /**
      * Will inline the $css into the given $html
      *
@@ -41,7 +51,7 @@ class CssToInlineStyles
     }
 
     /**
-     * Inle the given properties on an given DOMElement
+     * Inline the given properties on an given DOMElement
      *
      * @param \DOMElement             $element
      * @param Css\Property\Property[] $properties
@@ -54,22 +64,20 @@ class CssToInlineStyles
         }
 
         $cssProperties = array();
-        $inlineProperties = $this->getInlineStyles($element);
+        $inlineProperties = array();
 
-        if (!empty($inlineProperties)) {
-            foreach ($inlineProperties as $property) {
-                $cssProperties[$property->getName()] = $property;
-            }
+        foreach ($this->getInlineStyles($element) as $property) {
+            $inlineProperties[$property->getName()] = $property;
         }
 
         foreach ($properties as $property) {
-            if (!isset($cssProperties[$property->getName()])) {
+            if (!isset($inlineProperties[$property->getName()])) {
                 $cssProperties[$property->getName()] = $property;
             }
         }
 
         $rules = array();
-        foreach ($cssProperties as $property) {
+        foreach (array_merge($cssProperties, $inlineProperties) as $property) {
             $rules[] = $property->toString();
         }
         $element->setAttribute('style', implode(' ', $rules));
@@ -102,7 +110,7 @@ class CssToInlineStyles
     {
         $document = new \DOMDocument('1.0', 'UTF-8');
         $internalErrors = libxml_use_internal_errors(true);
-        $document->loadHTML($html);
+        $document->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
         libxml_use_internal_errors($internalErrors);
         $document->formatOutput = true;
 
@@ -115,15 +123,23 @@ class CssToInlineStyles
      */
     protected function getHtmlFromDocument(\DOMDocument $document)
     {
-        $xml = $document->saveXML(null, LIBXML_NOEMPTYTAG);
+        // retrieve the document element
+        // we do it this way to preserve the utf-8 encoding
+        $htmlElement = $document->documentElement;
+        $html = $document->saveHTML($htmlElement);
+        $html = trim($html);
 
-        $html = preg_replace(
-            '|<\?xml (.*)\?>|',
-            '',
-            $xml
-        );
+        // retrieve the doctype
+        $document->removeChild($htmlElement);
+        $doctype = $document->saveHTML();
+        $doctype = trim($doctype);
 
-        return ltrim($html);
+        // if it is the html5 doctype convert it to lowercase
+        if ($doctype === '<!DOCTYPE html>') {
+            $doctype = strtolower($doctype);
+        }
+
+        return $doctype."\n".$html;
     }
 
     /**
@@ -137,13 +153,18 @@ class CssToInlineStyles
             return $document;
         }
 
+        $propertyStorage = new \SplObjectStorage();
+
         $xPath = new \DOMXPath($document);
+
+        usort($rules, array(RuleProcessor::class, 'sortOnSpecificity'));
+
         foreach ($rules as $rule) {
             try {
-                if (class_exists('Symfony\Component\CssSelector\CssSelectorConverter')) {
-                    $converter = new CssSelectorConverter();
-                    $expression = $converter->toXPath($rule->getSelector());
+                if (null !== $this->cssConverter) {
+                    $expression = $this->cssConverter->toXPath($rule->getSelector());
                 } else {
+                    // Compatibility layer for Symfony 2.7 and older
                     $expression = CssSelector::toXPath($rule->getSelector());
                 }
             } catch (ExceptionInterface $e) {
@@ -157,73 +178,51 @@ class CssToInlineStyles
             }
 
             foreach ($elements as $element) {
-                $this->calculatePropertiesToBeApplied($element, $rule->getProperties());
+                $propertyStorage[$element] = $this->calculatePropertiesToBeApplied(
+                    $rule->getProperties(),
+                    $propertyStorage->contains($element) ? $propertyStorage[$element] : array()
+                );
             }
         }
 
-        $elements = $xPath->query('//*[@data-css-to-inline-styles]');
-
-        foreach ($elements as $element) {
-            $propertiesToBeApplied = $element->attributes->getNamedItem('data-css-to-inline-styles');
-            $element->removeAttribute('data-css-to-inline-styles');
-
-            if ($propertiesToBeApplied !== null) {
-                $properties = unserialize(base64_decode($propertiesToBeApplied->value));
-                $this->inlineCssOnElement($element, $properties);
-            }
+        foreach ($propertyStorage as $element) {
+            $this->inlineCssOnElement($element, $propertyStorage[$element]);
         }
 
         return $document;
     }
 
     /**
-     * Store the calculated values in a temporary data-attribute
+     * Merge the CSS rules to determine the applied properties.
      *
-     * @param \DOMElement             $element
      * @param Css\Property\Property[] $properties
-     * @return \DOMElement
+     * @param Css\Property\Property[] $cssProperties existing applied properties indexed by name
+     *
+     * @return Css\Property\Property[] updated properties, indexed by name
      */
-    private function calculatePropertiesToBeApplied(
-        \DOMElement $element,
-        array $properties
-    ) {
+    private function calculatePropertiesToBeApplied(array $properties, array $cssProperties)
+    {
         if (empty($properties)) {
-            return $element;
-        }
-
-        $cssProperties = array();
-        $currentStyles = $element->attributes->getNamedItem('data-css-to-inline-styles');
-
-        if ($currentStyles !== null) {
-            $currentProperties = unserialize(
-                base64_decode(
-                    $currentStyles->value
-                )
-            );
-
-            foreach ($currentProperties as $property) {
-                $cssProperties[$property->getName()] = $property;
-            }
+            return $cssProperties;
         }
 
         foreach ($properties as $property) {
             if (isset($cssProperties[$property->getName()])) {
                 $existingProperty = $cssProperties[$property->getName()];
 
-                if (
-                    ($existingProperty->isImportant() && $property->isImportant()) &&
-                    ($existingProperty->getOriginalSpecificity()->compareTo($property->getOriginalSpecificity()) <= 0)
-                ) {
-                    // if both the properties are important we should use the specificity
-                    $cssProperties[$property->getName()] = $property;
-                } elseif (!$existingProperty->isImportant() && $property->isImportant()) {
-                    // if the existing property is not important but the new one is, it should be overruled
-                    $cssProperties[$property->getName()] = $property;
-                } elseif (
-                    !$existingProperty->isImportant() &&
-                    ($existingProperty->getOriginalSpecificity()->compareTo($property->getOriginalSpecificity()) <= 0)
-                ) {
-                    // if the existing property is not important we should check the specificity
+                //skip check to overrule if existing property is important and current is not
+                if ($existingProperty->isImportant() && !$property->isImportant()) {
+                    continue;
+                }
+
+                //overrule if current property is important and existing is not, else check specificity
+                $overrule = !$existingProperty->isImportant() && $property->isImportant();
+                if (!$overrule) {
+                    $overrule = $existingProperty->getOriginalSpecificity()->compareTo($property->getOriginalSpecificity()) <= 0;
+                }
+
+                if ($overrule) {
+                    unset($cssProperties[$property->getName()]);
                     $cssProperties[$property->getName()] = $property;
                 }
             } else {
@@ -231,15 +230,6 @@ class CssToInlineStyles
             }
         }
 
-        $element->setAttribute(
-            'data-css-to-inline-styles',
-            base64_encode(
-                serialize(
-                    array_values($cssProperties)
-                )
-            )
-        );
-
-        return $element;
+        return $cssProperties;
     }
 }

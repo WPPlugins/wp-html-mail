@@ -2,8 +2,8 @@
 /*
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
-Description: Use custom HTML mail templates for your WordPress mails
-Version: 2.2.3
+Description: Create your own professional email design for all your outgoing WordPress emails
+Version: 2.2.4
 Author: Hannes Etzelstorfer
 Author URI: http://etzelstorfer.com/en/
 License: GPLv2 or later
@@ -45,6 +45,11 @@ if ( class_exists("Haet_Mail") ) {
 // delete_option('haet_mail_options');
 // delete_option('haet_mail_plugin_options');
 
+// RESET PREVIEW EMAIL
+// 
+// $plugin_options = get_option('haet_mail_plugin_options');
+// unset( $plugin_options['woocommerce']['preview_mail'] );            
+// update_option('haet_mail_plugin_options', $plugin_options);
 
 	
 

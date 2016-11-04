@@ -182,7 +182,7 @@ final class Haet_Mail {
 			$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
 		}
 
-		//$template = $this->inline_css($template);
+		$template = $this->inline_css($template);
 
 		$tabs = array(
     		'general' 	=>  __('General','haet_mail'),
@@ -299,7 +299,7 @@ final class Haet_Mail {
 				$email['message'] = $sender_plugin->modify_styled_mail($email['message']);
 				$email['message'] = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $email['message']);
 			}
-			$email['message'] = $this->inline_css($email['message']);
+			//$email['message'] = $this->inline_css($email['message']);
 
 		}
 		
@@ -416,7 +416,7 @@ final class Haet_Mail {
 	function inline_css($html){
 		require_once(HAET_MAIL_PATH.'/vendor/autoload.php');
 		$cssToInlineStyles = new TijsVerkoyen\CssToInlineStyles\CssToInlineStyles();
-		return str_replace( '<br></br>', '<br>', $cssToInlineStyles->convert($html) );
+		return $cssToInlineStyles->convert($html);
 		// a bug in CSS to Inline Styles library https://github.com/tijsverkoyen/CssToInlineStyles/issues/144
 	}
 
