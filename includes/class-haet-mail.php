@@ -299,7 +299,7 @@ final class Haet_Mail {
 				$email['message'] = $sender_plugin->modify_styled_mail($email['message']);
 				$email['message'] = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $email['message']);
 			}
-			//$email['message'] = $this->inline_css($email['message']);
+			$email['message'] = $this->inline_css($email['message']);
 
 		}
 		
@@ -361,7 +361,7 @@ final class Haet_Mail {
 
 
 	function get_footer_link_color( $hex ) {
-		$percent = 0.3;
+		$color = '#999999';
 		// validate hex string
 		
 		$hex = preg_replace( '/[^0-9a-f]/i', '', $hex );
@@ -376,16 +376,10 @@ final class Haet_Mail {
 			$sum_color += hexdec( substr( $hex, $i*2, 2 ) );
 		}
 		if( ($sum_color/3) > 128 )//it's a light background color
-			$percent = -0.3;
+			$color = '#555555';
 		
-		// convert to decimal and change luminosity
-		for ($i = 0; $i < 3; $i++) {
-			$dec = hexdec( substr( $hex, $i*2, 2 ) );
-			$dec = min( max( 0, $dec + $dec * $percent ), 255 ); 
-			$new_hex .= str_pad( dechex( $dec ) , 2, 0, STR_PAD_LEFT );
-		}		
 		
-		return $new_hex;
+		return $color;
 	}
 
 
@@ -399,8 +393,11 @@ final class Haet_Mail {
 										' alt="'.$options['headertext'].'">';
 		if(isset($options['footerlink']) && $options['footerlink']==1){
 			$footerlinkcolor = $this->get_footer_link_color( ($options['footerbackground']!=''?$options['footerbackground']:$options['background']) ); 
-			$options['footer'].= '<p style="text-align:center;"><br><br><a href="http://wp-html-mail.com" class="footerlink" style="color:'.$footerlinkcolor.'">powered by WP HTML mail</a></p>';
+			$options['footer'].= '<p style="text-align:center;"><br><br><a href="https://wordpress.org/plugins/wp-html-mail/" class="footerlink" style="color:'.$footerlinkcolor.'; font-size:11px;">create your own WordPress email template with WP HTML Mail</a></p>';
 		}
+
+		$options['footer'] = stripslashes( $options['footer'] );
+
 		foreach ($options as $option => $value) {
 			if(strpos($option, 'bold'))
 				$value=($value==1?'bold':'normal');
@@ -417,7 +414,6 @@ final class Haet_Mail {
 		require_once(HAET_MAIL_PATH.'/vendor/autoload.php');
 		$cssToInlineStyles = new TijsVerkoyen\CssToInlineStyles\CssToInlineStyles();
 		return $cssToInlineStyles->convert($html);
-		// a bug in CSS to Inline Styles library https://github.com/tijsverkoyen/CssToInlineStyles/issues/144
 	}
 
 
