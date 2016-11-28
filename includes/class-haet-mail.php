@@ -281,13 +281,19 @@ final class Haet_Mail {
 
 
 		if($use_template){
-			$email['message'] = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $email['message']); //replace links like <http://... with <a href="http://..."
+			//replace links like <http://... with <a href="http://..."
+			$email['message'] = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $email['message']); 
+
 			if( $sender_plugin ){
 				$email['message'] = $sender_plugin->modify_content($email['message']);
 				$template = $sender_plugin->modify_template($template);
 			}else{
 				$email['message'] = wpautop($email['message']);
 			}
+
+			// drop <style> blocks in content
+			$email['message'] = preg_replace('/\<style(.*)\<\/style\>/simU', '', $email['message']);
+
 
 	        $email['message'] = str_replace('{#mailcontent#}',$email['message'],$template);
 

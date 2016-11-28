@@ -3,7 +3,7 @@ Contributors: haet
 Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
 Tested up to: 4.6.1
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,9 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.2.6 =
+* Better alignment for multicolumn content (especially for WooCommerce)
 
 = 2.2.5 =
 * Fixed another bug with inline styles causing wrong preview of email footer
