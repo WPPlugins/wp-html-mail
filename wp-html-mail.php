@@ -3,13 +3,15 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Create your own professional email design for all your outgoing WordPress emails
-Version: 2.2.6
+Version: 2.3
+Text Domain: wp-html-mail
+Domain Path: /translations
 Author: Hannes Etzelstorfer
 Author URI: http://etzelstorfer.com/en/
 License: GPLv2 or later
 */
 
-/*  Copyright 2016 Hannes Etzelstorfer (email : hannes@etzelstorfer.com) */
+/*  Copyright 2017 Hannes Etzelstorfer (email : hannes@etzelstorfer.com) */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
@@ -22,7 +24,7 @@ define( 'HAET_MAIL_URL', plugin_dir_url(__FILE__) );
 require HAET_MAIL_PATH . 'includes/class-haet-mail.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin.php';
 
-load_plugin_textdomain('haet_mail', false, dirname( plugin_basename( __FILE__ ) ) . '/translations' );
+load_plugin_textdomain('wp-html-mail', false, dirname( plugin_basename( __FILE__ ) ) . '/translations' );
 
 
 

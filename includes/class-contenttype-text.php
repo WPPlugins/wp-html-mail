@@ -44,7 +44,7 @@ final class Haet_MB_ContentType_Text extends Haet_MB_ContentType
 
 
 	public function __construct(){
-		$this->_nicename = __('Text','haet_mail');
+		$this->_nicename = __('Text','wp-html-mail');
 		parent::__construct();
 	}
 

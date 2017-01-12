@@ -40,18 +40,18 @@ final class Haet_Mail_Builder
 
     public function register_post_type(){        
         $labels = array(
-            'name'                => __( 'custom emails', 'haet_mail' ),
-            'singular_name'       => __( 'custom email', 'haet_mail' ),
-            'add_new'             => __( 'Add New Custom Email', 'haet_mail' ),
-            'add_new_item'        => __( 'Add New Custom Email', 'haet_mail' ),
-            'edit_item'           => __( 'Edit Custom Email', 'haet_mail' ),
-            'new_item'            => __( 'New Custom Email', 'haet_mail' ),
-            'view_item'           => __( 'View Custom Email', 'haet_mail' ),
-            'search_items'        => __( 'Search Custom Emails', 'haet_mail' ),
-            'not_found'           => __( 'No Custom Emails found', 'haet_mail' ),
-            'not_found_in_trash'  => __( 'No Custom Emails found in Trash', 'haet_mail' ),
-            'parent_item_colon'   => __( 'Parent Custom Email:', 'haet_mail' ),
-            'menu_name'           => __( 'Custom Emails', 'haet_mail' ),
+            'name'                => __( 'custom emails', 'wp-html-mail' ),
+            'singular_name'       => __( 'custom email', 'wp-html-mail' ),
+            'add_new'             => __( 'Add New Custom Email', 'wp-html-mail' ),
+            'add_new_item'        => __( 'Add New Custom Email', 'wp-html-mail' ),
+            'edit_item'           => __( 'Edit Custom Email', 'wp-html-mail' ),
+            'new_item'            => __( 'New Custom Email', 'wp-html-mail' ),
+            'view_item'           => __( 'View Custom Email', 'wp-html-mail' ),
+            'search_items'        => __( 'Search Custom Emails', 'wp-html-mail' ),
+            'not_found'           => __( 'No Custom Emails found', 'wp-html-mail' ),
+            'not_found_in_trash'  => __( 'No Custom Emails found in Trash', 'wp-html-mail' ),
+            'parent_item_colon'   => __( 'Parent Custom Email:', 'wp-html-mail' ),
+            'menu_name'           => __( 'Custom Emails', 'wp-html-mail' ),
         );
     
         $args = array(
@@ -85,11 +85,11 @@ final class Haet_Mail_Builder
 
 
     public function setup_meta_boxes(){
-        add_meta_box( 'header', __( 'Message', 'haet_mail' ),
+        add_meta_box( 'header', __( 'Message', 'wp-html-mail' ),
                         array($this,'render_header_meta_box'), 'wphtmlmail_mail', 'normal', 'high' );
-        add_meta_box( 'subject', __( 'Email Subject', 'haet_mail' ),
+        add_meta_box( 'subject', __( 'Email Subject', 'wp-html-mail' ),
                         array($this,'render_subject_meta_box'), 'wphtmlmail_mail', 'normal', 'high' );
-        add_meta_box( 'mailbuilder', __( 'Email Content Builder', 'haet_mail' ),
+        add_meta_box( 'mailbuilder', __( 'Email Content Builder', 'wp-html-mail' ),
                         array($this,'render_mailbuilder_meta_box'), 'wphtmlmail_mail', 'normal', 'high' );
     }
 
@@ -139,11 +139,11 @@ final class Haet_Mail_Builder
             <div class="mb-popup-buttons">
                 <button class="mb-apply button button-primary" type="button">
                     <span class="dashicons dashicons-yes"></span>
-                    <?php _e('Apply', 'haet_mail'); ?>
+                    <?php _e('Apply', 'wp-html-mail'); ?>
                 </button>
                 <button class="mb-cancel button button-secondary" type="button">
                     <span class="dashicons dashicons-no-alt"></span>
-                    <?php _e('Cancel', 'haet_mail'); ?>
+                    <?php _e('Cancel', 'wp-html-mail'); ?>
                 </button>
             </div>
         </div>
@@ -180,7 +180,7 @@ final class Haet_Mail_Builder
         ?>
         <div class="mb-add-wrap">
             <a class="button button-primary button-large mb-add" href="#">
-                <?php _e('Add Content Element','haet_mail'); ?>
+                <?php _e('Add Content Element','wp-html-mail'); ?>
             </a> 
         </div>
         <?php

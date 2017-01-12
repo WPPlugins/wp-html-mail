@@ -13,22 +13,22 @@ $is_bridge_installed = class_exists($plugin['class']);
         <?php if( $is_bridge_installed && $is_installed): ?>
             <input type="hidden" name="haet_mail_plugins[<?php echo $plugin_name; ?>][template]" value="0">
             <input type="checkbox" id="haet_mail_plugins_<?php echo $plugin_name; ?>_template" name="haet_mail_plugins[<?php echo $plugin_name; ?>][template]" value="1" <?php echo (isset($plugin_options[$plugin_name]['template']) && $plugin_options[$plugin_name]['template']==1 || !isset($plugin_options[$plugin_name])?'checked':''); ?>>
-            <label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Use template','haet_mail'); ?></label><br>
+            <label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Use template','wp-html-mail'); ?></label><br>
 
             <input type="hidden" name="haet_mail_plugins[<?php echo $plugin_name; ?>][sender]" value="0">
             <input type="checkbox" id="haet_mail_plugins_<?php echo $plugin_name; ?>_sender" name="haet_mail_plugins[<?php echo $plugin_name; ?>][sender]" value="1" <?php echo (isset($plugin_options[$plugin_name]['sender']) && $plugin_options[$plugin_name]['sender']==1 || !isset($plugin_options[$plugin_name])?'checked':''); ?>>
-            <label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Overwrite sender','haet_mail'); ?></label>
+            <label for="haet_mail_plugins_<?php echo $plugin_name; ?>_template"><?php _e('Overwrite sender','wp-html-mail'); ?></label>
         <?php elseif( !$is_bridge_installed ): ?>
             <p style="text-align:right;">
-                <?php _e('Install WP HTML Mail for','haet_mail'); ?><br>
+                <?php _e('Install WP HTML Mail for','wp-html-mail'); ?><br>
                 <a class="button-secondary" href="http://etzelstorfer.com/en/downloads/wp-html-mail-<?php echo $plugin_name; ?>" target="_blank">
                     <?php echo $plugin['display_name']; ?> &gt;
                 </a>
             </p>
         <?php elseif( $is_bridge_installed && !$is_installed ): ?>
-            <?php echo $plugin['display_name'].' '.__('is currently not installed.','haet_mail'); ?>
+            <?php echo $plugin['display_name'].' '.__('is currently not installed.','wp-html-mail'); ?>
             <a href="<?php echo wp_nonce_url( network_admin_url( 'update.php?action=install-plugin&plugin='.$plugin_name ), 'install-plugin_'.$plugin_name ); ?>">
-                <?php echo __('install','haet_mail').' '.$plugin['display_name']; ?>
+                <?php echo __('install','wp-html-mail').' '.$plugin['display_name']; ?>
             </a>
         <?php endif; ?>
     </div>

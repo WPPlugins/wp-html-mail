@@ -44,7 +44,7 @@ final class Haet_MB_ContentType_SocialIcons extends Haet_MB_ContentType
 
 
 	public function __construct(){
-		$this->_nicename = __('Social Media Icons','haet_mail');
+		$this->_nicename = __('Social Media Icons','wp-html-mail');
 		parent::__construct();
 	}
 

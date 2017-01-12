@@ -121,7 +121,7 @@ final class Haet_Mail {
 
 
     function admin_page() {
-        add_options_page( __('Email','haet_mail'), __('Email template','haet_mail'), 'manage_options', 'wp-html-mail', array(&$this, 'print_admin_page') );
+        add_options_page( __('Email','wp-html-mail'), __('Email template','wp-html-mail'), 'manage_options', 'wp-html-mail', array(&$this, 'print_admin_page') );
     }
 
 
@@ -146,7 +146,7 @@ final class Haet_Mail {
 			$plugin_options = Haet_Sender_Plugin::save_plugin_options($plugin_options);
 		if(isset($_POST['haet_mail']) || isset($_POST['haet_mail_theme']) || isset($_POST['haet_mail_plugins'])){
 			echo '<div class="updated"><p><strong>';
-					_e('Settings Updated.', 'haet_mail');
+					_e('Settings Updated.', 'wp-html-mail');
 			echo '</strong></p></div>';	
 		} 
 	
@@ -185,18 +185,18 @@ final class Haet_Mail {
 		$template = $this->inline_css($template);
 
 		$tabs = array(
-    		'general' 	=>  __('General','haet_mail'),
-	    	'header' 	=>  __('Header','haet_mail'),
-	        'content' 	=>  __('Content','haet_mail')
+    		'general' 	=>  __('General','wp-html-mail'),
+	    	'header' 	=>  __('Header','wp-html-mail'),
+	        'content' 	=>  __('Content','wp-html-mail')
 	    );
 		foreach ($active_plugins as $plugin) {
 			if ( method_exists( $plugin['class'], 'settings_tab' ) )
 				$tabs[ $plugin['name'] ] =  $plugin['display_name'];
 		}
 
-	    $tabs['footer']		=  __('Footer','haet_mail');
-	    $tabs['plugins']	=  __('Plugins','haet_mail');
-	    $tabs['advanced']	=  __('Advanced','haet_mail');
+	    $tabs['footer']		=  __('Footer','wp-html-mail');
+	    $tabs['plugins']	=  __('Plugins','wp-html-mail');
+	    $tabs['advanced']	=  __('Advanced','wp-html-mail');
 	    
 		include HAET_MAIL_PATH.'views/admin/settings.php';
 	

@@ -178,3 +178,48 @@
     float: left;
 }
 
+
+/****************************************
+*   SURVEY
+****************************************/
+.haet-survey-nag{
+    display: block;
+    .haet-star-rating{
+        margin-left: 20px;
+        vertical-align: -6px;
+    }
+}
+
+.haet-star-rating{
+    display: inline-block;
+    a{
+        display: inline-block;
+        padding:2px;
+        float: left;
+    }
+}
+
+.haet-mail-survey{
+    .form-table th{
+        width: 460px;
+    }
+
+    textarea{
+        width: 400px;
+        height:120px;
+    }
+
+    .testimonial-inline-label{
+        display: inline-block;
+        width: 250px;
+    }
+    
+    .testimonial-inline-field{
+        display: inline-block;
+        width: 250px;
+    }
+
+    .button-primary .dashicons{
+        vertical-align: -5px;
+    }
+}

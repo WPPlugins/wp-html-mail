@@ -44,7 +44,7 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 
 
 	public function __construct(){
-		$this->_nicename = __('Two Columns','haet_mail');
+		$this->_nicename = __('Two Columns','wp-html-mail');
 		parent::__construct();
 	}
 
@@ -59,7 +59,7 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 	            'haet_mb_contenttype_'.$this->_name.'_js', 
 	            'translations',
 	            array( 
-	                '..' 			=> __('..','haet_mail'),
+	                
 	            )
 	        );
 	    }

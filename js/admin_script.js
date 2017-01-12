@@ -2,6 +2,9 @@ var haet_mail = haet_mail || {};
 
 haet_mail.previewMail = function(template_code){
 	var $=jQuery;
+	if( !$("#mailtemplatepreview").length )
+		return;
+
 	$("#mailtemplatepreview").contents().find("html").html(template_code); 
 	
 	var iframe = document.getElementById('mailtemplatepreview');
@@ -136,6 +139,40 @@ jQuery(document).ready(function($) {
 			haet_mail.createCustomTemplate();
 	});
 	haet_mail.previewMail($("#haet_mailtemplate").val());
+
+
+
+	/*************************************
+	* SURVEY
+	* ***********************************/
+	$('.haet-star-rating a')
+		.mouseenter(function(){
+			var $current_star = $(this);
+			$current_star.removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+			$current_star.prevAll('a').removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+		})
+		.mouseleave(function(){
+			var current_rating = $(this).siblings('input').val();
+			if( current_rating == 0 )
+				$(this).parent().find('a').removeClass('dashicons-star-filled').addClass('dashicons-star-empty');
+			else{
+				var $current_star = $(this).siblings('a[data-rating="' + current_rating + '"]');
+				$current_star.removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+				$current_star.prevAll('a').removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+				$current_star.nextAll('a').removeClass('dashicons-star-filled').addClass('dashicons-star-empty');
+			}
+		})
+		.click(function(e){
+			if( $(this).parents('.update-nag').length )
+				return true;
+			e.preventDefault();
+			var $current_star = $(this);
+			$(this).siblings('input').val( $current_star.data('rating') );
+			$current_star.removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+			$current_star.prevAll('a').removeClass('dashicons-star-empty').addClass('dashicons-star-filled');
+			$current_star.nextAll('a').removeClass('dashicons-star-filled').addClass('dashicons-star-empty');
+			$current_star.blur();
+		})
 }); 
 
 
