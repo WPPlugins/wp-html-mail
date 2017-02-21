@@ -2,8 +2,8 @@
 Contributors: haet
 Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
-Tested up to: 4.7.1
-Stable tag: 2.3
+Tested up to: 4.7.2
+Stable tag: 2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,13 @@ Our e-mail template has been tested in all major desktop, web and mobile mailcli
 Webclients do not override your styles, because we move all style definitions to inline styles.
 
 
+= Works with most email delivery plugins =
+* [Postman SMTP](https://wordpress.org/plugins/postman-smtp/)
+* [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/)
+* [wpMandrill](https://wordpress.org/plugins/wpmandrill/)
+* ...
+
+
 = Credits =
 
 * Thanks to Julie Ng for the great "Antwort" responsive email layout [Antwort on Github](https://github.com/InterNations/antwort)
@@ -66,6 +73,14 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.4 =
+* Improved responsive display in Gmail App
+* Improved scaling for Outlook with high DPI setting
+* Fixed a bug adding inline styles to head tag
+* PHP Version check 
+* Fixed line breaks in emails sent by Contact Form 7
+
 
 = 2.3 =
 * Updated translation management

@@ -93,16 +93,35 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 		$html = '';
 		if( isset($element_content->content) ):
 			$html .= '
-				<table class="content-twocol" style="table-layout:fixed; width:100%">
-					<tr>
-						<td class="one-half" style="width:50%">
-							'.$element_content->content->col1.'
-						</td>
-						<td class="one-half" style="width:50%">
-							'.$element_content->content->col2.'
-						</td>
-					</tr>
-				</table>';
+				<!--[if (gte mso 9)|(IE)]>
+					<table class="content-twocol" style="table-layout:fixed; width:100%">
+						<tr>
+							<td>
+				<![endif]-->
+					<table class="content-twocol" align="left" width="276" cellspacing="0" cellpadding="0">
+						<tr>
+							<td style="width:50%">
+								'.$element_content->content->col1.'
+							</td>
+						</tr>
+					</table>
+				<!--[if (gte mso 9)|(IE)]>
+							</td>
+							<td>
+				<![endif]-->
+					<table class="content-twocol" align="right" width="276" cellspacing="0" cellpadding="0">
+						<tr>
+							<td style="width:50%">
+								'.$element_content->content->col2.'
+							</td>
+						</tr>
+					</table>
+				<!--[if (gte mso 9)|(IE)]>
+							</td>
+						</tr>
+					</table>
+				<![endif]-->
+				';
 		endif;
 
 		$html = apply_filters( 'haet_mail_print_content_'.$this->_name, $html, $element_content, $settings );

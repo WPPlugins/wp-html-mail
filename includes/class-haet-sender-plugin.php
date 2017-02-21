@@ -19,6 +19,12 @@ class Haet_Sender_Plugin {
 
     public static function get_available_plugins(){
         $plugins = array(
+            'contact-form-7'   =>  array(
+                'name'      =>  'contact-form-7',
+                'file'      =>  'contact-form-7/wp-contact-form-7.php',
+                'class'     =>  'Haet_Sender_Plugin_contact_form_7',
+                'display_name' => 'Contact Form 7'
+            ),
             'ninja-forms'   =>  array(
                 'name'      =>  'ninja-forms',
                 'file'      =>  'ninja-forms/ninja-forms.php',
@@ -37,12 +43,7 @@ class Haet_Sender_Plugin {
                 'class'     =>  'Haet_Sender_Plugin_Caldera_forms',
                 'display_name' => 'Caldera Forms'
             ),
-            'contact-form-7'   =>  array(
-                'name'      =>  'contact-form-7',
-                'file'      =>  'contact-form-7/wp-contact-form-7.php',
-                'class'     =>  'Haet_Sender_Plugin_contact_form_7',
-                'display_name' => 'Contact Form 7'
-            ),
+            
         );
 
         return apply_filters( 'haet_mail_available_plugins', $plugins );

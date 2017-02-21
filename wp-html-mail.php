@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Create your own professional email design for all your outgoing WordPress emails
-Version: 2.3
+Version: 2.4
 Text Domain: wp-html-mail
 Domain Path: /translations
 Author: Hannes Etzelstorfer
@@ -30,15 +30,28 @@ load_plugin_textdomain('wp-html-mail', false, dirname( plugin_basename( __FILE__
 
 //Actions and Filters	
 if ( class_exists("Haet_Mail") ) {
-    if(is_plugin_active( 'wpmandrill/wpmandrill.php' ))
-        add_filter( 'mandrill_payload', array(Haet_Mail(), 'style_mail_wpmandrill') );
-    else
-        add_filter( 'wp_mail',array(Haet_Mail(), 'style_mail'),12,1);
+    if ( version_compare(PHP_VERSION, '5.6') < 0 ) {
+        add_action( 'admin_notices', 'haet_mail_php_update_notice' );
+    }else{
+        if(is_plugin_active( 'wpmandrill/wpmandrill.php' ))
+            add_filter( 'mandrill_payload', array(Haet_Mail(), 'style_mail_wpmandrill') );
+        else
+            add_filter( 'wp_mail',array(Haet_Mail(), 'style_mail'),12,1);
 
-    add_action( 'admin_menu', array(Haet_Mail(), 'admin_page'),20);
-    add_action( 'admin_enqueue_scripts', array(Haet_Mail(), 'admin_page_scripts_and_styles'));
+        add_action( 'admin_menu', array(Haet_Mail(), 'admin_page'),20);
+        add_action( 'admin_enqueue_scripts', array(Haet_Mail(), 'admin_page_scripts_and_styles'));
 
-    add_action( 'wp_ajax_haet_mail_send_test', array(Haet_Mail(), 'send_test') );
+        add_action( 'wp_ajax_haet_mail_send_test', array(Haet_Mail(), 'send_test') );
+    }
+}
+
+
+function haet_mail_php_update_notice() {
+    ?>
+    <div class="update-nag">
+        <p><?php _e( '<strong>Warning:</strong> To use WP HTML Mail please update your PHP version to 5.6 or higher in your hosting admin panel.', 'wp-html-mail' ); ?></p>
+    </div>
+    <?php
 }
 
 

@@ -18,10 +18,12 @@ class Haet_Sender_Plugin_contact_form_7 extends Haet_Sender_Plugin {
     }
 
 
-    
-    private function replace_newline_html($message){
-        $message = wpautop( $message);
-        return $message;
+    /**
+    *   modify_content()
+    *   mofify the email content before applying the template
+    **/
+    public function modify_content($content){
+        $content = wpautop($content);
+        return $content;
     }
-
 }

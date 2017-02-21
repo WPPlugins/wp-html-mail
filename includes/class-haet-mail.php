@@ -279,7 +279,6 @@ final class Haet_Mail {
 
 		$use_template = apply_filters( 'haet_mail_use_template', $use_template, array('to' => $email['to'], 'subject' => $email['subject'], 'message' => $email['message'], 'headers' => $email['headers'], 'attachments' => $email['attachments'], 'sender_plugin' => ($sender_plugin?$sender_plugin->get_plugin_name():null)) );
 
-
 		if($use_template){
 			//replace links like <http://... with <a href="http://..."
 			$email['message'] = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $email['message']); 
@@ -393,10 +392,20 @@ final class Haet_Mail {
 		$template=$this->load_template_file('default');
 		if(isset($options['headerimg']) && strlen($options['headerimg'])>5 )
 			$options['headertext'] = '<img class="header-image'.
-										(isset($options['headerimg_width']) && $options['headerimg_width']>580?' full-width-header-image':'').'" src="'.$options['headerimg'].'" '.
-										(isset($options['headerimg_width'])?'width="'.$options['headerimg_width'].'" ':'').
-										(isset($options['headerimg_height'])?'height="'.$options['headerimg_height'].'" ':'').
-										' alt="'.$options['headertext'].'">';
+										(isset($options['headerimg_width']) && $options['headerimg_width']>580?' full-width-header-image':'').'" src="'.$options['headerimg'].'" style="'.
+										(isset($options['headerimg_width'])?'width:"'.$options['headerimg_width'].'px; " ':'').
+										(isset($options['headerimg_height'])?'height:"'.$options['headerimg_height'].'px; " ':'').
+										'" alt="'.$options['headertext'].'">';
+		
+		if( !$options['headerbackground'] )
+			$options['headerbackground'] = 'transparent';
+
+		if( !$options['contentbackground'] )
+			$options['contentbackground'] = 'transparent';
+
+		if( !$options['footerbackground'] )
+			$options['footerbackground'] = 'transparent';
+
 		if(isset($options['footerlink']) && $options['footerlink']==1){
 			$footerlinkcolor = $this->get_footer_link_color( ($options['footerbackground']!=''?$options['footerbackground']:$options['background']) ); 
 			$options['footer'].= '<p style="text-align:center;"><br><br><a href="https://wordpress.org/plugins/wp-html-mail/" class="footerlink" style="color:'.$footerlinkcolor.'; font-size:11px;">create your own WordPress email template with WP HTML Mail</a></p>';
