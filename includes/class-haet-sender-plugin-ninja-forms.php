@@ -5,7 +5,7 @@
 **/
 class Haet_Sender_Plugin_Ninja_forms extends Haet_Sender_Plugin {
     public function __construct($mail) {
-        if( !array_key_exists('_form_id', $_POST) )
+        if( !array_key_exists('_form_id', $_POST)/* v2x */ && !array_key_exists('formData', $_POST)/* v3x */ )
             throw new Haet_Different_Plugin_Exception();
     }
 

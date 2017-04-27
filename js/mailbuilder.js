@@ -58,7 +58,35 @@ haet_mailbuilder.read_serialized_content = function(){
 };
 
 
+haet_mailbuilder.get_attachment_preview = function( attachment ){
+    return '<div class="mb-attachment-preview">\
+                <img src="' + attachment.icon + '" class="icon">\
+                <div class="mb-attachment-details">\
+                    <a href="' + attachment.url + '" target="_blank" class="filename">' + attachment.filename + '</a><br>\
+                    <span class="filesize">' + attachment.filesizeHumanReadable + '</span>\
+                    <a class="remove-attachment" data-id="' + attachment.id + '"><span class="dashicons dashicons-no"></span></a>\
+                </div>\
+            </div>';
+};
 
+
+haet_mailbuilder.get_attachment_ids = function(){
+    var $ = jQuery;
+    var raw_attachments = $('#mailbuilder_attachments').val();
+
+    var attachment_ids = [];
+
+    if( raw_attachments.length )
+        attachment_ids = JSON.parse( raw_attachments );
+
+    for (var i = 0; i < attachment_ids.length; i++) {
+        if ( attachment_ids[i] == '' ) {         
+            attachment_ids.splice(i, 1);
+            i--;
+        }
+    }
+    return attachment_ids;
+}
 
 jQuery(document).ready(function($) {
     haet_mailbuilder.read_serialized_content();
@@ -137,5 +165,74 @@ jQuery(document).ready(function($) {
             
         });
     });
+
+
+
+
+
+    // Uploading files
+    var attachments_file_frame;
+    $('.upload_attachment_button').live('click', function( event ){
+        event.preventDefault();
+        // If the media frame already exists, reopen it.
+        if ( attachments_file_frame ) {
+            attachments_file_frame.open();
+            return;
+        }
+        // Create the media frame.
+        attachments_file_frame = wp.media.frames.attachments_file_frame = wp.media({
+            title: jQuery( this ).data( 'uploader_title' ),
+            button: {
+                text: jQuery( this ).data( 'uploader_button_text' ),
+            },
+            multiple: true // Set to true to allow multiple files to be selected
+        });
+        // When an image is selected, run a callback.
+        attachments_file_frame.on( 'select', function() {
+            var attachment_ids = haet_mailbuilder.get_attachment_ids();
+
+            $.each( attachments_file_frame.state().get('selection').models, function( idx, attachment ){
+                //console.log( attachment.attributes );
+                if( attachment_ids.indexOf( attachment.attributes.id.toString() ) == -1 ){
+                    attachment_ids.push( attachment.attributes.id.toString() );
+                    $('.mb-preview-attachments').append( haet_mailbuilder.get_attachment_preview( attachment.attributes ) );
+
+                    $('#mailbuilder_attachments').val( JSON.stringify( attachment_ids )  ) ;    
+                }
+            });
+
+        });
+        // Finally, open the modal
+        attachments_file_frame.open();
+    });
+
+    $('.mb-preview-attachments').on( 'click', '.remove-attachment', function(e){
+        e.preventDefault();
+        var $button = $(this);
+        var attachment_id = $button.data('id');
+        $button.parents( '.mb-attachment-preview' ).hide( 400 );
+        
+        var attachment_ids = haet_mailbuilder.get_attachment_ids();
+        attachment_index = attachment_ids.indexOf( attachment_id.toString() );
+        if( attachment_index > -1 )
+            attachment_ids.splice( attachment_index, 1 );
+        $('#mailbuilder_attachments').val( JSON.stringify( attachment_ids ) );
+    } );
+
+
+
+    // preview saved attachments
+    var attachment_ids = haet_mailbuilder.get_attachment_ids();
+    if( attachment_ids.length ){
+        $.each(attachment_ids,function( idx, id ){
+            wp.media.attachment(id).fetch().then(function (data) {
+              // preloading finished
+              // after this you can use your attachment normally
+              //wp.media.attachment(id).get('url');
+              $('.mb-preview-attachments').append( haet_mailbuilder.get_attachment_preview( wp.media.attachment(id).attributes ) );
+              console.log(wp.media.attachment(id));
+            });
+        });
+    }
     
 });

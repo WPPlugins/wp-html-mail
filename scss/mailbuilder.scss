@@ -251,6 +251,54 @@ body.mb-overlay:after{
 
 
 /*************************************
+*   ATTACHMENTS
+* ***********************************/
+.upload_attachment_button{
+    .dashicons{
+        vertical-align: -5px;
+    }
+}
+
+.mb-attachment-preview{
+    margin: 15px 0;
+
+    img{
+        width: 24px;
+        height: auto;
+        float: left;
+    }
+
+    .mb-attachment-details{
+        position: relative;
+        margin-left: 35px;
+        padding-top: 6px;
+        line-height: 1.1;
+        padding-right: 25px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .filename{
+
+    }
+
+    .filesize{
+        font-size: 11px;
+    }
+
+    .remove-attachment{
+        position: absolute;
+        right: 0;
+        top:5px;
+        font-size: 14px;
+        text-decoration: none;
+    }
+}
+
+
+
+
+/*************************************
 *   WP SEO
 *   We don't need SEO settings for our emails!
 * ***********************************/

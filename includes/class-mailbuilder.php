@@ -2,6 +2,7 @@
 require_once HAET_MAIL_PATH . 'includes/class-contenttype.php';
 require_once HAET_MAIL_PATH . 'includes/class-contenttype-text.php';
 require_once HAET_MAIL_PATH . 'includes/class-contenttype-twocol.php';
+//require_once HAET_MAIL_PATH . 'includes/class-contenttype-socialicons.php';
 
 final class Haet_Mail_Builder
 {
@@ -91,6 +92,8 @@ final class Haet_Mail_Builder
                         array($this,'render_subject_meta_box'), 'wphtmlmail_mail', 'normal', 'high' );
         add_meta_box( 'mailbuilder', __( 'Email Content Builder', 'wp-html-mail' ),
                         array($this,'render_mailbuilder_meta_box'), 'wphtmlmail_mail', 'normal', 'high' );
+
+        add_meta_box ( 'mb_attachments_metabox', __( 'Attach files', 'haet_mail' ), array($this,'render_attachments_meta_box'), 'wphtmlmail_mail', 'side', 'default' );
     }
 
 
@@ -113,6 +116,22 @@ final class Haet_Mail_Builder
     }
 
 
+    public function render_attachments_meta_box(){
+        global $post;
+        $attachments = get_post_meta( $post->ID, 'mailbuilder_attachments', true );
+        $attachments = str_replace( "'", "&apos;", $attachments );
+        ?>
+        <div class="mb-preview-attachments"></div>
+        <input type="hidden" name="mb_attachments" id="mb_attachments" value="0">
+        <div class="uploader">
+            <input id="mailbuilder_attachments" name="mailbuilder_attachments" type="hidden" value='<?php echo $attachments; ?>'/>
+            <button class="button upload_attachment_button" type="button">
+                <span class="dashicons dashicons-paperclip"></span>
+                <?php _e('Add attachments','haet_mail'); ?>
+            </button>
+        </div>
+        <?php
+    }
 
 
     public function render_mailbuilder_meta_box(){
@@ -170,6 +189,9 @@ final class Haet_Mail_Builder
 
         if( isset( $_POST['subject'] ) )
             update_post_meta( $post_id, 'subject', $_POST['subject'] );
+
+        if( isset( $_POST['mailbuilder_attachments'] ) )
+                    update_post_meta( $post_id, 'mailbuilder_attachments', $_POST['mailbuilder_attachments'] );
     }
 
 
@@ -243,11 +265,39 @@ final class Haet_Mail_Builder
         if( !isset( $options['email_post_ids'][$email_name] ) )
             $options['email_post_ids'][$email_name] = $this->create_email( $email_name );
 
-        if( !get_post( apply_filters( 'wpml_object_id',  $options['email_post_ids'][$email_name], 'wphtmlmail_mail', FALSE ) ) )
-            $options['email_post_ids'][$email_name] = $this->create_email( $email_name );            
+        if( !$options['email_post_ids'][$email_name] || !get_post( $options['email_post_ids'][$email_name] ) )
+            $options['email_post_ids'][$email_name] = $this->create_email( $email_name ); 
 
         update_option('haet_mail_options', $options );
-        return apply_filters( 'wpml_object_id',  $options['email_post_ids'][$email_name], 'wphtmlmail_mail', FALSE );
+
+        $email_post_id = $options['email_post_ids'][$email_name];
+
+        // if WPML is in use we have a look for translations
+        if( $email_post_id && defined( 'ICL_LANGUAGE_CODE' ) ){ 
+            $translated_email_post_id = apply_filters( 'wpml_object_id',  $email_post_id, 'wphtmlmail_mail', FALSE );
+            if( !$translated_email_post_id ){
+                $translated_email_post_id = $this->create_email( $email_name );
+                
+                $wpml_element_type = apply_filters( 'wpml_element_type', 'wphtmlmail_mail' );
+                
+                $get_language_args = array('element_id' => $email_post_id, 'element_type' => 'wphtmlmail_mail' );
+                $original_post_language_info = apply_filters( 'wpml_element_language_details', null, $get_language_args );
+
+                $set_language_args = array(
+                    'element_id'    => $translated_email_post_id,
+                    'element_type'  => $wpml_element_type,
+                    'trid'   => $original_post_language_info->trid,
+                    'language_code'   => ICL_LANGUAGE_CODE,
+                    'source_language_code' => $original_post_language_info->language_code
+                );
+         
+                do_action( 'wpml_set_element_language_details', $set_language_args );
+            }
+
+            return $translated_email_post_id;
+        }
+
+        return $options['email_post_ids'][$email_name];
     }
 
 
@@ -320,6 +370,7 @@ final class Haet_Mail_Builder
         $mailbuilder_json = get_post_meta( $email_id, 'mailbuilder_json', true );
         $mailbuilder_array = json_decode( $mailbuilder_json );
         if ( $mailbuilder_array != null ):
+            echo '<!--mailbuilder[' . $email_name . ']-->';
             echo '<!--mailbuilder-content-start-->';
             foreach ( $mailbuilder_array as $element_content ):
                 $content_element = Haet_Mail_Builder()->get_contenttype_object( $element_content->type, $email_name );

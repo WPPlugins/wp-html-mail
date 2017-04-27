@@ -322,6 +322,8 @@ final class Haet_Mail {
 		// Field values in Ninja Forms and of course also in other plugins are encoded and otherwise not suitable for subjects
 		$email['subject'] = html_entity_decode( $email['subject'] );
 
+		$email = $this->add_attachments( $email );
+
 		return $email;
 	}
 	
@@ -329,6 +331,28 @@ final class Haet_Mail {
 		$email['message'] = $email['html'];
 		$email = $this->style_mail( $email );
 		$email['html'] = $email['message'];
+		return $email;
+	}
+
+
+	private function add_attachments( $email ){
+		$email_name = '';
+		preg_match("/\<!--mailbuilder\[(.*)\]-->/mU", $email['message'], $email_name );
+		// it's a mailbuilder message
+		if( is_array( $email_name ) && count( $email_name ) > 1 ){
+			$email_name = $email_name[1];
+			$email_id = Haet_Mail_Builder()->get_email_post_id( $email_name );
+			if( $email_id ){
+				$attachment_ids_json = get_post_meta( $email_id, 'mailbuilder_attachments', true );
+				$attachment_ids_array = json_decode( $attachment_ids_json );
+				if( is_array( $attachment_ids_array ) && count( $attachment_ids_array ) > 0 ){
+					foreach ( $attachment_ids_array as $attachment_id ) {
+						$email['attachments'][] = get_attached_file( $attachment_id );
+					}
+				}
+			}	
+		}
+
 		return $email;
 	}
 

@@ -58,6 +58,31 @@ final class Haet_MB_ContentType_SocialIcons extends Haet_MB_ContentType
 	}
 
 
+	private function get_icon_sets(){
+		return array(
+			'flaticon-circle-color' => array(
+				'name'		=>	'flaticon-circle-color',
+				'credits'	=>	'<a href="http://www.flaticon.com/authors/pixel-buddha" target="_blank">Icons designed by Pixel Buddha from Flaticon</a>'
+			),
+			'kulesza-circle-color' => array(
+				'name'		=>	'kulesza-circle-color',
+				'credits'	=>	'<a href="https://dribbble.com/shots/1823648-Free-circle-icons-for-designers" target="_blank">Icons designed by Michal Kulesza</a>'
+			),
+			'kulesza-circle-black' => array(
+				'name'		=>	'kulesza-circle-black',
+				'credits'	=>	'<a href="https://dribbble.com/shots/1823648-Free-circle-icons-for-designers" target="_blank">Icons designed by Michal Kulesza</a>'
+			),
+			'kulesza-black' => array(
+				'name'		=>	'kulesza-black',
+				'credits'	=>	'<a href="https://dribbble.com/shots/1823648-Free-circle-icons-for-designers" target="_blank">Icons designed by Michal Kulesza</a>'
+			),
+			'flaticon-square-color' => array(
+				'name'		=>	'flaticon-square-color',
+				'credits'	=>	'<a href="http://www.flaticon.com/authors/freepik" target="_blank">Icons designed by Freepik from Flaticon</a>'
+			)
+		);
+	}
+
 
 
 	public function admin_render_contentelement_template( $current_email ){

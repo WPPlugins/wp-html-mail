@@ -1,13 +1,13 @@
 === WP HTML Mail - Email Designer ===
 Contributors: haet
-Tags: email, template, html mail, mail, message, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
+Tags: email template, html mail, email, mail, email templates, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
-Tested up to: 4.7.2
-Stable tag: 2.4
+Tested up to: 4.7.4
+Stable tag: 2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Beautiful responsive WordPress emails, fully customizable without any coding knowledge. 
+Beautiful WordPress emails optimized for desktop, tablet and mobile, fully customizable without any coding. Also has an add-on for WooCommerce.
 
 == Description ==
 Beautiful responsive HTML mails, fully customizable without any coding knowledge 
@@ -21,7 +21,7 @@ Currently supported are
 * WP E-Commerce
 * Caldera Forms
 * Contact Form 7
-* WooCommerce (pro)
+* WooCommerce (pro) – also supports WooCommerce 3
 * Easy Digital Downloads (pro)
 
 Works with many SMTP plugins as well as [wpMandrill](https://wordpress.org/plugins/wpmandrill/).
@@ -32,6 +32,7 @@ Works with many SMTP plugins as well as [wpMandrill](https://wordpress.org/plugi
 Read more about the [WooCommerce AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/) with Drag & Drop MailBuilder
 
 Andrew Waatz created a short review video
+
 https://www.youtube.com/watch?v=8Zggxi2DhqA
 
 = Your own email template for Easy Digital Downloads =
@@ -74,13 +75,18 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 == Changelog ==
 
+= 2.5 =
+* Updates for WooCommerce 3
+* Supports attachments for WooCommerce emails now
+* Fixed detection of NinjaForms emails
+
+
 = 2.4 =
 * Improved responsive display in Gmail App
 * Improved scaling for Outlook with high DPI setting
 * Fixed a bug adding inline styles to head tag
 * PHP Version check 
 * Fixed line breaks in emails sent by Contact Form 7
-
 
 = 2.3 =
 * Updated translation management
