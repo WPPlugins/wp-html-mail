@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Create your own professional email design for all your outgoing WordPress emails
-Version: 2.5
+Version: 2.7
 Text Domain: wp-html-mail
 Domain Path: /translations
 Author: Hannes Etzelstorfer
@@ -54,8 +54,9 @@ function haet_mail_php_update_notice() {
     <?php
 }
 
-
-
+// echo '<pre>';
+// print_r(get_option('haet_mail_theme_options'));
+// echo '</pre>';
 // delete_option('haet_mail_theme_options');
 // delete_option('haet_mail_options');
 // delete_option('haet_mail_plugin_options');

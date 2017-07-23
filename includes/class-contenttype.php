@@ -56,7 +56,7 @@ abstract class Haet_MB_ContentType
 
 	protected function admin_print_element_start(){
 		?>
-		<div class="mb-contentelement mb-contentelement-<?php echo $this->_name; ?> clearfix" data-type="<?php echo $this->_name; ?>">
+		<div class="mb-contentelement mb-contentelement-<?php echo $this->_name; ?> clearfix container-padding" data-type="<?php echo $this->_name; ?>">
 		<?php
 		$this->admin_print_element_title_bar(); 
 	}

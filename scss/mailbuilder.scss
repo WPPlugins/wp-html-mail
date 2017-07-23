@@ -22,28 +22,43 @@ $white:         #FFF;
     width:100%;
 }
 
+#mailbuilder .hndle{
+    display: none;
+}
+
 /*************************************
 *   ADD BUTTON
 * ***********************************/
-.mb-add-wrap{
+#mailbuilder .mb-add-wrap{
     position: relative;
+    text-align: center;
+
+    a{
+        text-decoration: none;
+        color: #fff;
+    }
 
     .mb-add{
         width: 160px;
         text-align: center;
+        margin-top: 30px;
+        margin-bottom: 30px;
     } 
 }
 
-.mb-add-types{
+#mailbuilder .mb-add-types{
     width: 200px;
+    left:0;
+    right: 0;
     margin-top: 13px;
-    margin-left: 5px;
+    margin-left: auto;
+    margin-right: auto;
     background: $dark-gray;
     border-radius: 8px;
     color: $light-gray;
     position: absolute;
     display: none;
-    bottom: 55px;
+    bottom: 65px;
     
     &:after {
         content: '';
@@ -97,83 +112,85 @@ $white:         #FFF;
     display: none;
 }
 
-.mb-contentelement{
-    width:100%;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    position: relative;
-    transition: all 0.4s;
-    box-shadow: 0 1px 3px 1px rgba(0,0,0,0.3);
-
-    .mb-title-bar{
-        background: $dark-gray;
-        color: $light-gray;
-        padding:5px 10px;
-        cursor: move;
+#mailbuilder{
+    .mb-contentelement{
         position: relative;
+        transition: all 0.4s;
 
-        .mb-remove-element{
-            opacity: 0;
+        .mb-title-bar{
             position: absolute;
-            top:5px;
-            right: 5px;
-            text-decoration: none;
-            color: $light-gray;
-            &:hover{
-                color:#fff;
-            }
-        }
-    }
-
-    .mb-contentelement-content{
-        min-height:160px;
-        overflow: hidden;
-        background: $light-gray;
-        -webkit-box-shadow: inset 0px 0px 10px 5px rgba($black, 0.1);
-        -moz-box-shadow:    inset 0px 0px 10px 5px rgba($black, 0.1);
-        box-shadow:         inset 0px 0px 10px 5px rgba($black, 0.1);
-        cursor: pointer;
-        position: relative;
-
-        &:after{
-            position: absolute;
-            display: block;
-            opacity:0;
-            height: 100%;
-            width: 100%;
             top:0;
             left:0;
-            text-align: center;
-            background: rgba($black,0.3);
+            width: 100%;
+            opacity: 0.0;
+            background: $dark-gray;
             color: $light-gray;
-            content: "\f464";
-            font-family: dashicons;
-            font-size: 60px;
-            line-height: 2.7;
+            cursor: move;
+            z-index: 2;
+            height: 32px;
+            transform: translateY(-100%);
             transition: all 0.4s;
+
+            span{
+                display: inline-block;
+                padding:5px 0 5px 10px;
+            }
+            
+
+            .mb-remove-element{
+                position: absolute;
+                top:0;
+                right: 5px;
+                text-decoration: none;
+                color: $light-gray;
+                text-decoration: none;
+                &:hover{
+                    color:#fff;
+                }
+            }
+        }
+
+        .mb-contentelement-content{
+            cursor: pointer;
+
+            &:after{
+                position: absolute;
+                display: block;
+                opacity:0;
+                height: 100%;
+                width: 100%;
+                top:0;
+                left:0;
+                text-align: center;
+                background: rgba($black,0.3);
+                color: $light-gray;
+                content: "\f464";
+                font-family: dashicons;
+                font-size: 60px;
+                line-height: 1.7;
+                transition: all 0.4s;
+            }
+
+            &:hover{
+                &:after{
+                    opacity: 1.0;
+                }
+            }
+        }
+
+        .mb-edit-wysiwyg{
+            textarea{
+                display: none;
+            }
+
+            .mb-content-preview{
+
+            }
         }
 
         &:hover{
-            &:after{
-                opacity: 1.0;
-            }
-        }
-    }
-
-    .mb-edit-wysiwyg{
-        textarea{
-            display: none;
-        }
-
-        .mb-content-preview{
-            opacity: 0.6;
-            padding:30px;
-        }
-    }
-
-    &:hover{
-        .mb-title-bar{
-            .mb-remove-element{
+            box-shadow: 0 1px 3px 1px rgba(0,0,0,0.3);
+            .mb-title-bar{
                 opacity: 1;
             }
         }
@@ -186,8 +203,16 @@ $white:         #FFF;
 *   MAILBUILDER
 * ***********************************/
 #mailbuilder{
+    // .hndle{
+    //     background: $dark-gray;
+    //     color: $light-gray;
+    // }
+    // 
     .inside{
-        width: 620px;
+        min-width: 630px;
+    }
+    
+    .container{
         margin-left: auto;
         margin-right: auto;
     }

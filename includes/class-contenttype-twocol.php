@@ -70,17 +70,19 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 
 	public function admin_render_contentelement_template( $current_email ){
 		$this->admin_print_element_start(); ?>
-		<div class="mb-contentelement-content one-half">
-			<div class="mb-edit-wysiwyg">
-				<textarea name="col1"></textarea>
-				<div class="mb-content-preview">
+		<div class="clearfix">
+			<div class="mb-contentelement-content one-half">
+				<div class="mb-edit-wysiwyg">
+					<textarea name="col1"></textarea>
+					<div class="mb-content-preview">
+					</div>
 				</div>
 			</div>
-		</div>
-		<div class="mb-contentelement-content one-half">
-			<div class="mb-edit-wysiwyg">
-				<textarea name="col2"></textarea>
-				<div class="mb-content-preview">
+			<div class="mb-contentelement-content one-half">
+				<div class="mb-edit-wysiwyg">
+					<textarea name="col2"></textarea>
+					<div class="mb-content-preview">
+					</div>
 				</div>
 			</div>
 		</div>
@@ -124,6 +126,7 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 				';
 		endif;
 
+		$html = Haet_Mail()->wrap_in_padding_container( $html );
 		$html = apply_filters( 'haet_mail_print_content_'.$this->_name, $html, $element_content, $settings );
 
 		echo $html;

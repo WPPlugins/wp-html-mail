@@ -81,6 +81,7 @@ final class Haet_MB_ContentType_Text extends Haet_MB_ContentType
 		if( isset($element_content->content) && isset($element_content->content->content) )
 			$html = $element_content->content->content;
 
+		$html = Haet_Mail()->wrap_in_padding_container( $html );
 		$html = apply_filters( 'haet_mail_print_content_'.$this->_name, $html, $element_content, $settings );
 
 		echo $html;

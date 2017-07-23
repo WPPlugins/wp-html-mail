@@ -17,7 +17,7 @@
 		body{
 				background-color:###background###;
 				margin:0; 
-				padding:0;
+				padding:10px;
 		}
 
 		.header,
@@ -41,6 +41,7 @@
 				font-family:      ###headerfont###;
 				text-align:       ###headeralign###!important;
 				padding:          ###headerpaddingtop###px ###headerpaddingright###px ###headerpaddingbottom###px ###headerpaddingleft###px;
+				line-height: 1.2;
 		}
 
 		.header-image{
@@ -216,7 +217,9 @@
 		.yshortcuts a {
 			border-bottom: none !important;
 		}
-
+		
+		/**** ADD CSS HERE ****/
+		
 		@media screen and (max-width: 599px) {
 			table[class="force-row"],
 			table[class="container"] {
@@ -262,7 +265,7 @@
 		<td align="center" valign="top" >
 
 			<br>
-			<table id="holder" class="container" border="0" cellspacing="0" cellpadding="0" style="width:100%; max-width:600px!important;" align="center"  bgcolor="#ffffff">
+			<table id="holder" class="container" border="0" cellspacing="0" cellpadding="0" style="width:100%; max-width:600px!important;" align="center">
 				<tr>
 					<td align="center">
 						<table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -272,6 +275,7 @@
 									<!--[if (gte mso 9)|(IE)]>
 										<table id="outlookholder" class="container" width="600" border="0" cellspacing="0" cellpadding="0" align="center"><tr><td>
 									<![endif]-->
+										<!--header-table-->
 										<table width="100%" border="0" cellspacing="0" cellpadding="0">
 											<tr>
 												<td class="container-padding header" align="###headeralign###">
@@ -279,15 +283,19 @@
 												</td>
 											</tr>
 										</table>
+										<!--/header-table-->
+										<!--content-table-->
 										<table width="100%" border="0" cellspacing="0" cellpadding="0">
 											<tr>
-												<td class="container-padding content" align="">
+												<td class="content" align="">
 													<div class="body-text">
 														{#mailcontent#}
 													</div>
 												</td>
 											</tr>
 										</table>
+										<!--/content-table-->
+										<!--footer-table-->
 										<table width="100%" border="0" cellspacing="0" cellpadding="0">
 											<tr>
 												<td class="container-padding footer-text" align="left">
@@ -296,6 +304,7 @@
 												</td>
 											</tr>
 										</table>
+										<!--/footer-table-->
 									<!--[if (gte mso 9)|(IE)]>
 										</td></tr></table>
 									<![endif]-->

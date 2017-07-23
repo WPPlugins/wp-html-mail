@@ -40,50 +40,53 @@ final class Haet_Mail {
 
 	function get_default_theme_options() {	
 		return array(
-            'background'			=>	'#F0F0F0',
+            'background'			=>	'#ffffff',
             'contentbackground'		=>	'#FFFFFF',
             'headertext' 			=> 	get_bloginfo('name'),
-            'headerfont'			=>	'Helvetica, Arial, sans-serif',
-            'headeralign'			=> 	'left',
-            'headerfontsize'		=>	24,
-            'headerbold'			=>	1,
-            'headeritalic'			=>	0,
-            'headerbackground'		=>	'#F0F0F0',
-            'headercolor'			=>	'#df4726',
-            'headerpaddingtop'		=>	12,
+            'headerfont'			=>	'Georgia,Times New Roman,serif',
+            'headeralign'			=> 	'right',
+            'headerfontsize'		=>	40,
+            'headerbold'			=>	0,
+            'headeritalic'			=>	1,
+            'headerbackground'		=>	'#28717f',
+            'headercolor'			=>	'#ffffff',
+            'headerpaddingtop'		=>	50,
             'headerpaddingright'	=> 	24,
             'headerpaddingbottom'	=>	12,
             'headerpaddingleft'		=>	24,
             'headerimg'				=>	'',
             'headerimg_width'		=>	'',
             'headerimg_height'		=>	'',
-            'headlinefont'			=>	'Helvetica, Arial, sans-serif',
+            'headlinefont'			=>	'Georgia,Times New Roman,serif',
             'headlinealign'			=> 	'left',
-            'headlinefontsize'		=>	18,
-            'headlinebold'			=>	1,
-            'headlineitalic'		=>	0,
-            'headlinecolor'			=>	'#374550',
-            'subheadlinefont'		=>	'Helvetica, Arial, sans-serif',
+            'headlinefontsize'		=>	25,
+            'headlinebold'			=>	0,
+            'headlineitalic'		=>	1,
+            'headlinecolor'			=>	'#2d8496',
+            'subheadlinefont'		=>	'Georgia,Times New Roman,serif',
             'subheadlinealign'		=> 	'left',
-            'subheadlinefontsize'	=>	15,
-            'subheadlinebold'		=>	1,
-            'subheadlineitalic'		=>	0,
-            'subheadlinecolor'		=>	'#374550',
+            'subheadlinefontsize'	=>	20,
+            'subheadlinebold'		=>	0,
+            'subheadlineitalic'		=>	1,
+            'subheadlinecolor'		=>	'#28717f',
             'textfont'				=>	'Helvetica, Arial, sans-serif',
             'textalign'				=> 	'left',
             'textfontsize'			=>	14,
             'textbold'				=>	0,
             'textitalic'			=>	0,
-            'textcolor'				=>	'#333333',
+            'textcolor'				=>	'#878787',
             'linkcolor'				=>	'#777777',
             'linkbold'				=>	0,
             'linkitalic'			=>	0,
             'linkunderline'			=>	1,
-            'footer'				=> 	'<p>Sample Footer text: &copy; 2015 Acme, Inc.</p><p><strong>Acme, Inc.</strong></p><p>123 Main St.<br>Springfield, MA 12345<br><a href="http://www.acme-inc.com">www.acme-inc.com</a></p>',
+            'footer'				=> 	'<p>&nbsp;</p>
+<p style="text-align: center;"><span style="color: #d6d6d6;"><span style="font-family: Helvetica, Arial, sans-serif;"><span style="font-size: 12px;">Sample Footer text: © 2017 Acme, Inc.<br /></span><span style="font-size: 12px;"><strong>Acme, Inc.<br /></strong></span><span style="font-size: 12px;">123 Main St., </span></span><span style="font-size: 12px; font-family: Helvetica, Arial, sans-serif;">Springfield, MA 12345</span></span><br /><span style="font-size: 12px; font-family: Helvetica, Arial, sans-serif; color: #d6d6d6;"><a href="http://www.acme-inc.com"><span style="color: #d6d6d6;">www.acme-inc.com</span></a></span></p>',
             'footerlink'			=>	1,
-            'footerbackground'		=>	'',
+            'footerbackground'		=>	'#28717f',
 		);
 	}
+
+
 
 	function get_options() {
 		$options = $this->get_default_options();
@@ -165,8 +168,10 @@ final class Haet_Mail {
 		}
 
 		$template = $this->get_template($theme_options);
-		if( isset($sender_plugin) )
+		if( isset($sender_plugin) ){
+			$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
 			$template = $sender_plugin->modify_template($template);
+		}
 
 		$demo_content = '<h1>Lorem ipsum dolor sit amet</h1>
 			<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed <a href="#">diam nonumy</a> eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.<br>Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
@@ -175,11 +180,15 @@ final class Haet_Mail {
 		$demo_content = apply_filters( 'haet_mail_demo_content' , $demo_content, $options, $plugin_options, $tab );
 		if( isset( $sender_plugin ) )
 			$demo_content = $sender_plugin->modify_content($demo_content);
-		$template = str_replace('{#mailcontent#}', $demo_content, $template);
+
+
+		if( $this->is_mailbuilder_message( $demo_content ) )
+			$template = str_replace('{#mailcontent#}',$demo_content,$template);
+		else
+			$template = str_replace('{#mailcontent#}', $this->wrap_in_padding_container( $demo_content ),$template);
 
 		if( isset( $sender_plugin ) ){
 			$template = $sender_plugin->modify_styled_mail($template);
-			$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
 		}
 
 		$template = $this->inline_css($template);
@@ -262,6 +271,14 @@ final class Haet_Mail {
 	}
 
 
+	private function is_mailbuilder_message( $content ){
+		$email_name = '';
+		preg_match("/\<!--mailbuilder\[(.*)\]-->/mU", $content, $email_name );
+		return ( is_array( $email_name ) && count( $email_name ) > 1 );
+	}
+
+
+
 	function style_mail($email){
 		$options = $this->get_options();
 		$theme_options = $this->get_theme_options('default');
@@ -284,6 +301,7 @@ final class Haet_Mail {
 			$email['message'] = preg_replace('/\<http(.*)\>/', '<a href="http$1">http$1</a>', $email['message']); 
 
 			if( $sender_plugin ){
+				$template = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $template);
 				$email['message'] = $sender_plugin->modify_content($email['message']);
 				$template = $sender_plugin->modify_template($template);
 			}else{
@@ -293,8 +311,10 @@ final class Haet_Mail {
 			// drop <style> blocks in content
 			$email['message'] = preg_replace('/\<style(.*)\<\/style\>/simU', '', $email['message']);
 
-
-	        $email['message'] = str_replace('{#mailcontent#}',$email['message'],$template);
+			if( $this->is_mailbuilder_message( $email['message'] ) )
+				$email['message'] = str_replace('{#mailcontent#}',$email['message'],$template);
+			else
+				$email['message'] = str_replace('{#mailcontent#}',$this->wrap_in_padding_container( $email['message'] ),$template);
 
 			$email['message'] = str_replace('{#mailsubject#}',$email['subject'],$email['message']);
 
@@ -302,7 +322,6 @@ final class Haet_Mail {
 
 			if( isset($sender_plugin) ){
 				$email['message'] = $sender_plugin->modify_styled_mail($email['message']);
-				$email['message'] = str_replace('###plugin-class###','plugin-'.$sender_plugin->get_plugin_name(), $email['message']);
 			}
 			$email['message'] = $this->inline_css($email['message']);
 
@@ -336,10 +355,9 @@ final class Haet_Mail {
 
 
 	private function add_attachments( $email ){
-		$email_name = '';
-		preg_match("/\<!--mailbuilder\[(.*)\]-->/mU", $email['message'], $email_name );
-		// it's a mailbuilder message
-		if( is_array( $email_name ) && count( $email_name ) > 1 ){
+		if( $this->is_mailbuilder_message( $email['message'] ) ){
+			$email_name = '';
+			preg_match("/\<!--mailbuilder\[(.*)\]-->/mU", $content, $email_name );
 			$email_name = $email_name[1];
 			$email_id = Haet_Mail_Builder()->get_email_post_id( $email_name );
 			if( $email_id ){
@@ -372,7 +390,7 @@ final class Haet_Mail {
 		return $sender; 
 	}
 
-	function load_template_file( $template_name ) {
+	public function load_template_file( $template_name ) {
 		$template_path = locate_template( 'wp-html-mail/template.html');
 		if ( ! $template_path ) {
 			$template_path = HAET_MAIL_PATH . 'views/template/template.html';
@@ -396,7 +414,10 @@ final class Haet_Mail {
 		$hex = preg_replace( '/[^0-9a-f]/i', '', $hex );
 		$new_hex = '#';
 		
-		if ( strlen( $hex ) < 6 ) {
+		if( !$hex || ( strlen( $hex ) != 3 && strlen( $hex ) != 6 ) )
+			return $color;
+		
+		if ( strlen( $hex ) == 3 ) {
 			$hex = $hex[0] + $hex[0] + $hex[1] + $hex[1] + $hex[2] + $hex[2];
 		}
 		
@@ -412,7 +433,7 @@ final class Haet_Mail {
 	}
 
 
-	function get_template($options){
+	public function get_template($options){
 		$template=$this->load_template_file('default');
 		if(isset($options['headerimg']) && strlen($options['headerimg'])>5 )
 			$options['headertext'] = '<img class="header-image'.
@@ -479,7 +500,7 @@ final class Haet_Mail {
 
 	public function font_toolbar( $fields ){
 		?>
-		<div class="haet-font-tollbar">
+		<div class="haet-font-toolbar">
 		<?php
 		foreach ($fields as $type => $field) {
 			if( is_array( $field ) ){
@@ -540,6 +561,11 @@ final class Haet_Mail {
 		?>
 		</div>
 		<?php
+	}
+
+
+	public function wrap_in_padding_container( $content ){
+		return '<table width="100%" border="0" cellpadding="0" ceppspacing="0"><tr><td class="container-padding">' . $content . '</td></tr></table>';
 	}
 }
 

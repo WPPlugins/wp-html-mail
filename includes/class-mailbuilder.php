@@ -37,6 +37,7 @@ final class Haet_Mail_Builder
         add_action( 'admin_enqueue_scripts', array($this, 'enqueue_scripts_and_styles') );
         add_action( 'save_post', array($this,'save_post') );
         add_filter( 'tiny_mce_before_init', array($this, 'customize_editor_toolbar' ) );  
+        add_filter( 'mce_external_plugins', array( $this, 'tinymce_external_plugins' ) );
     }
 
     public function register_post_type(){        
@@ -134,15 +135,73 @@ final class Haet_Mail_Builder
     }
 
 
+    private function output_template_styles_for_mailbuilder( $template ){
+        preg_match_all("/<style>(.*)<\/style>/smU", $template, $output_array);
+        if( count( $output_array ) > 1 && count( $output_array[1] ) > 0 ){
+            $css = $output_array[1][0];
+            $css = str_replace( 'body{', '.inside{', $css );
+            $css = str_replace( 'body {', '.inside{', $css );
+            require_once(HAET_MAIL_PATH.'/vendor/autoload.php');
+            $mailbilder_id = "#mailbuilder";
+            $css_parser = new Sabberworm\CSS\Parser($css);
+            $css_object = $css_parser->parse();
+            foreach($css_object->getAllDeclarationBlocks() as $css_block) {
+                foreach($css_block->getSelectors() as $css_selector) {
+                    //Loop over all selector parts (the comma-separated strings in a selector) and prepend the id
+                    $css_selector->setSelector($mailbilder_id.' '.$css_selector->getSelector());
+                }
+            }
+            echo '<style>' . $css_object->render() . '</style>';
+        }
+    }
+
+
+    private function output_template_header_for_mailbuilder( $template ){
+        preg_match_all("/<!--header-table-->(.*)<!--\/header-table-->/smU", $template, $output_array);
+        if( count( $output_array ) > 1 && count( $output_array[1] ) > 0 ){
+            $header = $output_array[1][0];
+            echo $header;
+        }
+    }
+
+
+    private function output_template_content_for_mailbuilder( $template ){
+        preg_match_all("/<!--content-table-->(.*)<!--\/content-table-->/smU", $template, $output_array);
+        if( count( $output_array ) > 1 && count( $output_array[1] ) > 0 ){
+            $content = $output_array[1][0];
+            echo str_replace( '{#mailcontent#}', '<div id="mailbuilder-content"></div>', $content );
+        }
+    }
+
+
+    private function output_template_footer_for_mailbuilder( $template ){
+        preg_match_all("/<!--footer-table-->(.*)<!--\/footer-table-->/smU", $template, $output_array);
+        if( count( $output_array ) > 1 && count( $output_array[1] ) > 0 ){
+            $footer = $output_array[1][0];
+            echo $footer;
+        }
+    }
+
+
     public function render_mailbuilder_meta_box(){
         global $post;
         $value = get_post_meta( $post->ID, 'mailbuilder_json', true );
         $value = str_replace( "'", "&apos;", $value );
         wp_nonce_field( 'save_mailbuilder', 'mailbuilder_nonce' );
+        $template = Haet_Mail()->get_template( Haet_Mail()->get_theme_options('default') );
+        $this->output_template_styles_for_mailbuilder( $template );
         ?>
         <input type="hidden" name="mailbuilder_json" id="mailbuilder_json" value='<?php echo $value; ?>'>
-        <div id="mailbuilder-content">
-
+        <br>
+        <div class="container">
+            <div id="mailbuilder-header">
+                <?php $this->output_template_header_for_mailbuilder( $template ); ?>
+            </div>
+            <?php $this->output_template_content_for_mailbuilder( $template ); ?>
+            
+            <div id="mailbuilder-footer">
+                <?php $this->output_template_footer_for_mailbuilder( $template ); ?>
+            </div>
         </div>
         <div id="mailbuilder-templates">
             <?php
@@ -335,7 +394,7 @@ final class Haet_Mail_Builder
                 }
                 $initArray['font_formats'] = trim($initArray['font_formats'],';');
 
-                $initArray['toolbar1'] = 'formatselect,fontselect,fontsizeselect,|,bold,italic,|,alignleft,aligncenter,alignright,|,pastetext,removeformat,|,undo,redo,|,bullist,numlist,|,link,unlink,forecolor,|,spellchecker,fullscreen';
+                $initArray['toolbar1'] = 'formatselect,fontselect,fontsizeselect,|,bold,italic,|,alignleft,aligncenter,alignright,|,pastetext,removeformat,|,undo,redo,|,bullist,numlist,|,link,unlink,forecolor,|,spellchecker,fullscreen,table,code';
                 // Font size
                 $initArray['fontsize_formats'] = "10px 11px 12px 14px 16px 18px 20px 22px 24px 28px 32px";
                 
@@ -349,6 +408,11 @@ final class Haet_Mail_Builder
     } 
 
 
+    public function tinymce_external_plugins($plugins) {
+        $plugins['code'] = HAET_MAIL_URL.'/js/tinymce-code-button.min.js';
+        $plugins['table'] = HAET_MAIL_URL.'/js/tinymce-table.min.js';
+        return $plugins;
+    }
 
 
     public function get_contenttype_object( $type, $email_name ){

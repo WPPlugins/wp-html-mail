@@ -28,11 +28,22 @@ class ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571
         ),
     );
 
+    public static $prefixesPsr0 = array (
+        'S' => 
+        array (
+            'Sabberworm\\CSS' => 
+            array (
+                0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/lib',
+            ),
+        ),
+    );
+
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixesPsr0;
 
         }, null, ClassLoader::class);
     }

@@ -2,8 +2,8 @@
 Contributors: haet
 Tags: email template, html mail, email, mail, email templates, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
 Requires at least: 3.9
-Tested up to: 4.7.4
-Stable tag: 2.5
+Tested up to: 4.8
+Stable tag: 2.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,19 +21,18 @@ Currently supported are
 * WP E-Commerce
 * Caldera Forms
 * Contact Form 7
-* WooCommerce (pro) – also supports WooCommerce 3
-* Easy Digital Downloads (pro)
+* [WPForms and WPForms Lite](http://etzelstorfer.com/en/downloads/wp-html-mail-wpforms/)
+* [WooCommerce](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/)
+* [Easy Digital Downloads](http://etzelstorfer.com/en/downloads/wp-html-mail-easy-digital-downloads/)
 
-Works with many SMTP plugins as well as [wpMandrill](https://wordpress.org/plugins/wpmandrill/).
+
+https://youtu.be/RV8vUNCWOZw
 
 [more about WP HTML Mail](http://wp-html-mail.com)
 
 = Create your own email template for WooCommerce =
-Read more about the [WooCommerce AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/) with Drag & Drop MailBuilder
+Customize design, text, products table, simply everything with our Drag & Drop MailBuilder [WooCommerce AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/)
 
-Andrew Waatz created a short review video
-
-https://www.youtube.com/watch?v=8Zggxi2DhqA
 
 = Your own email template for Easy Digital Downloads =
 Read more about the [Easy Digital Downloads AddOn](http://etzelstorfer.com/en/downloads/wp-html-mail-easy-digital-downloads/)
@@ -74,6 +73,11 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.7 =
+* Improved MailBuilder for WooCommerce
+* Minor Bugfixes
+
 
 = 2.5 =
 * Updates for WooCommerce 3
