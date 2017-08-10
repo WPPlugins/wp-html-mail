@@ -34,6 +34,8 @@ haet_mailbuilder.add_content_element = function( type, element_id, content_array
         .attr('id',element_id)
         .appendTo('#mailbuilder-content');
 
+    console.log( $contentelement );
+
 
     if( haet_mailbuilder['create_content_' + type] )
         haet_mailbuilder['create_content_' + type]( $contentelement, element_id, content_array );

@@ -1,13 +1,13 @@
 === WP HTML Mail - Email Designer ===
 Contributors: haet
-Tags: email template, html mail, email, mail, email templates, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill
+Tags: email template, html mail, email design, mail, email templates, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill, postman
 Requires at least: 3.9
-Tested up to: 4.8
-Stable tag: 2.7
+Tested up to: 4.8.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Beautiful WordPress emails optimized for desktop, tablet and mobile, fully customizable without any coding. Also has an add-on for WooCommerce.
+Easily style WP E-Mails for desktop, tablet and mobile, without any coding. For Ninja Forms, Caldera Forms, WooCommerce, CF7, Support Plus, EDD, ...
 
 == Description ==
 Beautiful responsive HTML mails, fully customizable without any coding knowledge 
@@ -21,6 +21,7 @@ Currently supported are
 * WP E-Commerce
 * Caldera Forms
 * Contact Form 7
+* WP Support Plus Responsive Ticket System
 * [WPForms and WPForms Lite](http://etzelstorfer.com/en/downloads/wp-html-mail-wpforms/)
 * [WooCommerce](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/)
 * [Easy Digital Downloads](http://etzelstorfer.com/en/downloads/wp-html-mail-easy-digital-downloads/)
@@ -45,7 +46,7 @@ Webclients do not override your styles, because we move all style definitions to
 
 
 = Works with most email delivery plugins =
-* [Postman SMTP](https://wordpress.org/plugins/postman-smtp/)
+* [Postman SMTP Mailer](https://wordpress.org/plugins/postman-smtp/)
 * [WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/)
 * [wpMandrill](https://wordpress.org/plugins/wpmandrill/)
 * ...
@@ -55,7 +56,16 @@ Webclients do not override your styles, because we move all style definitions to
 
 * Thanks to Julie Ng for the great "Antwort" responsive email layout [Antwort on Github](https://github.com/InterNations/antwort)
 * Thanks to Tijs Verkoyen for his CSS-to-inline-styles PHP library [CssToInlineStyles on Github](https://github.com/tijsverkoyen/CssToInlineStyles)
-* Thanks to [@gablau](https://profiles.wordpress.org/gablau/) for the italian translation [Github](https://github.com/gablau)
+
+
+= Translations =
+
+The plugin is currently available in following languages
+* English (of course)
+* German
+* Spanish translation provided by [Jose](https://profiles.wordpress.org/jmbescos) from  [Ibidem Translations](http://www.ibidem-translations.com)
+* Italian translation provided by [@gablau](https://profiles.wordpress.org/gablau/) and Ema from  [Ibidem Traduzioni](http://www.ibidem-traduzioni.com)
+
 
 = > Want to get notified about new features and updates? =
 [Follow me on twitter](https://twitter.com/intent/user?screen_name=h_etzelstorfer)
@@ -73,6 +83,13 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+= 2.7.1 =
+* Added support for WP Support Plus Responsive Ticket System
+* WooCommerce Attachments Bugfix
+* Mailbuilder Improvement
+
+
 
 = 2.7 =
 * Improved MailBuilder for WooCommerce

@@ -75,6 +75,7 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 				<div class="mb-edit-wysiwyg">
 					<textarea name="col1"></textarea>
 					<div class="mb-content-preview">
+						Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 					</div>
 				</div>
 			</div>
@@ -82,6 +83,7 @@ final class Haet_MB_ContentType_TwoCol extends Haet_MB_ContentType
 				<div class="mb-edit-wysiwyg">
 					<textarea name="col2"></textarea>
 					<div class="mb-content-preview">
+						Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 					</div>
 				</div>
 			</div>

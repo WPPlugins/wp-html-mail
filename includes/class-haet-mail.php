@@ -346,6 +346,7 @@ final class Haet_Mail {
 		return $email;
 	}
 	
+
 	function style_mail_wpmandrill($email){
 		$email['message'] = $email['html'];
 		$email = $this->style_mail( $email );
@@ -357,8 +358,9 @@ final class Haet_Mail {
 	private function add_attachments( $email ){
 		if( $this->is_mailbuilder_message( $email['message'] ) ){
 			$email_name = '';
-			preg_match("/\<!--mailbuilder\[(.*)\]-->/mU", $content, $email_name );
+			preg_match("/<!--mailbuilder\[(.*)\]-->/mU", $email['message'], $email_name );
 			$email_name = $email_name[1];
+			
 			$email_id = Haet_Mail_Builder()->get_email_post_id( $email_name );
 			if( $email_id ){
 				$attachment_ids_json = get_post_meta( $email_id, 'mailbuilder_attachments', true );
@@ -370,6 +372,7 @@ final class Haet_Mail {
 				}
 			}	
 		}
+		
 
 		return $email;
 	}
@@ -410,13 +413,11 @@ final class Haet_Mail {
 	function get_footer_link_color( $hex ) {
 		$color = '#999999';
 		// validate hex string
-		
-		$hex = preg_replace( '/[^0-9a-f]/i', '', $hex );
-		$new_hex = '#';
-		
-		if( !$hex || ( strlen( $hex ) != 3 && strlen( $hex ) != 6 ) )
+		preg_match("/#([0-9a-f]*)/", $hex, $output_array);
+		if( count($output_array) <= 0 || $output_array[1] == '' || strlen($output_array[1]) != 3 || strlen($output_array[1]) != 6 )
 			return $color;
-		
+		$hex = $output_array[1];
+
 		if ( strlen( $hex ) == 3 ) {
 			$hex = $hex[0] + $hex[0] + $hex[1] + $hex[1] + $hex[2] + $hex[2];
 		}

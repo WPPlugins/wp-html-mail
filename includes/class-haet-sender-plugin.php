@@ -4,7 +4,8 @@ include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-ninja-forms.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-e-commerce.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-caldera-forms.php';
-require HAET_MAIL_PATH . 'includes/class-heat-sender-plugin-contact-form-7.php';
+require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-contact-form-7.php';
+require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-support-plus-responsive-ticket-system.php';
 
 class Haet_Different_Plugin_Exception extends Exception {}
 
@@ -43,7 +44,12 @@ class Haet_Sender_Plugin {
                 'class'     =>  'Haet_Sender_Plugin_Caldera_forms',
                 'display_name' => 'Caldera Forms'
             ),
-            
+            'wp-support-plus-responsive-ticket-system'   =>  array(
+                'name'      =>  'wp-support-plus-responsive-ticket-system',
+                'file'      =>  'wp-support-plus-responsive-ticket-system/wp-support-plus.php',
+                'class'     =>  'Haet_Sender_Plugin_WP_Support_Plus',
+                'display_name' => 'WP Support Plus'
+            ),
         );
 
         return apply_filters( 'haet_mail_available_plugins', $plugins );
@@ -70,6 +76,7 @@ class Haet_Sender_Plugin {
         }
         return null;
     }
+
 
 
     /**
@@ -100,6 +107,25 @@ class Haet_Sender_Plugin {
         return $this->current_plugin['name'];
     }
 
+
+    public static function is_plugin_active( $plugin ){
+        if( class_exists($plugin['class']) ){ 
+            if( array_key_exists( 'file', $plugin ) && is_plugin_active($plugin['file']) )
+                return true;
+
+            // plugins can consist of mutliple plugins e.g. wpforms & wpforms-lite
+            if( array_key_exists( 'files', $plugin ) && is_array( $plugin['files'] ) ){
+                foreach ( $plugin['files'] as $plugin_file ) {
+                    if( is_plugin_active($plugin_file) ){
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+
     /**
     *   get_active_plugins
     *   Check all available plugin detectors and return an array of installed plugins
@@ -107,8 +133,7 @@ class Haet_Sender_Plugin {
     public static function get_active_plugins() {
         $active_plugins = array();
         foreach (Haet_Sender_Plugin::get_available_plugins() as $plugin_name => $plugin) {
-            if( class_exists($plugin['class']) && 
-                ( is_plugin_active($plugin['file']) || $plugin['file']=='' ) )
+            if( self::is_plugin_active( $plugin ) )
                 $active_plugins[$plugin_name] = $plugin;
         }
         return $active_plugins;

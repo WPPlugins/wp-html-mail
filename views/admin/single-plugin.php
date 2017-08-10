@@ -1,12 +1,16 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 } 
-$is_installed = is_plugin_active($plugin['file']);
+$is_installed = Haet_Sender_Plugin::is_plugin_active( $plugin );
 $is_bridge_installed = class_exists($plugin['class']);
 ?>
 <li class="haet-mail-plugin <?php echo ($is_installed?'installed':'not-installed'); ?>">
     <div class="haet-mail-plugin-left">
-        <img src="https://ps.w.org/<?php echo $plugin_name; ?>/assets/icon-128x128.png" width="128" height="128">
+        <?php if( array_key_exists( 'image_url', $plugin ) ): ?>
+            <img src="<?php echo $plugin['image_url']; ?>" width="128" height="128">
+        <?php else: ?>
+            <img src="https://ps.w.org/<?php echo $plugin_name; ?>/assets/icon-128x128.png" width="128" height="128">
+        <?php endif; ?>
     </div>
     <div class="haet-mail-plugin-right">
         <h3><?php echo $plugin['display_name']; ?></h3>

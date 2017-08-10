@@ -3,7 +3,7 @@
 Plugin Name: WP HTML Mail
 Plugin URI: http://wp-html-mail.com/
 Description: Create your own professional email design for all your outgoing WordPress emails
-Version: 2.7
+Version: 2.7.1
 Text Domain: wp-html-mail
 Domain Path: /translations
 Author: Hannes Etzelstorfer
@@ -48,7 +48,7 @@ if ( class_exists("Haet_Mail") ) {
 
 function haet_mail_php_update_notice() {
     ?>
-    <div class="update-nag">
+    <div class="notice notice-warning">
         <p><?php _e( '<strong>Warning:</strong> To use WP HTML Mail please update your PHP version to 5.6 or higher in your hosting admin panel.', 'wp-html-mail' ); ?></p>
     </div>
     <?php
