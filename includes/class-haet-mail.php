@@ -291,6 +291,7 @@ final class Haet_Mail {
 			$use_template = $sender_plugin->use_template();
 
 		// $email['message'].='<pre>=====POST:'.print_r($_POST,true).'</pre>';
+		// $email['message'].='<pre>=====GET:'.print_r($_GET,true).'</pre>';
 		// $email['message'].='SENDER-PLUGIN: <pre>'.print_r($sender_plugin,true).'</pre><br>';
 		// $email['message'].='ACTIVE-PLUGINS: <pre>'.print_r(Haet_Sender_Plugin::get_active_plugins(),true).'</pre><br>';
 

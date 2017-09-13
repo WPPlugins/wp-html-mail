@@ -6,6 +6,7 @@ require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-e-commerce.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-caldera-forms.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-contact-form-7.php';
 require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-wp-support-plus-responsive-ticket-system.php';
+require HAET_MAIL_PATH . 'includes/class-haet-sender-plugin-birthday-emails.php';
 
 class Haet_Different_Plugin_Exception extends Exception {}
 
@@ -49,6 +50,12 @@ class Haet_Sender_Plugin {
                 'file'      =>  'wp-support-plus-responsive-ticket-system/wp-support-plus.php',
                 'class'     =>  'Haet_Sender_Plugin_WP_Support_Plus',
                 'display_name' => 'WP Support Plus'
+            ),
+            'birthday-emails'   =>  array(
+                'name'      =>  'birthday-emails',
+                'file'      =>  'birthday-emails/birthday-emails.php',
+                'class'     =>  'Haet_Sender_Plugin_Birthday_Emails',
+                'display_name' => 'Birthday Emails'
             ),
         );
 

@@ -3,7 +3,7 @@ Contributors: haet
 Tags: email template, html mail, email design, mail, email templates, ninja-forms, wp-e-commerce, caldera-forms, wp-e-commerce, easy-digital-downloads, woocommerce, contact-form-7, mandrill, postman
 Requires at least: 3.9
 Tested up to: 4.8.1
-Stable tag: 2.7.1
+Stable tag: 2.7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,9 +22,11 @@ Currently supported are
 * Caldera Forms
 * Contact Form 7
 * WP Support Plus Responsive Ticket System
+* Birthday Emails
 * [WPForms and WPForms Lite](http://etzelstorfer.com/en/downloads/wp-html-mail-wpforms/)
 * [WooCommerce](http://etzelstorfer.com/en/downloads/wp-html-mail-woocommerce/)
 * [Easy Digital Downloads](http://etzelstorfer.com/en/downloads/wp-html-mail-easy-digital-downloads/)
+
 
 
 https://youtu.be/RV8vUNCWOZw
@@ -83,6 +85,11 @@ Extract the zip file and just drop the contents in the wp-content/plugins/ direc
 
 
 == Changelog ==
+
+
+= 2.7.2 =
+* Added support for [Birthday Emails](https://wordpress.org/plugins/birthday-emails/), thanks to @carman23
+
 
 = 2.7.1 =
 * Added support for WP Support Plus Responsive Ticket System

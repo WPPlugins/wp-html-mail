@@ -8,8 +8,12 @@ $is_bridge_installed = class_exists($plugin['class']);
     <div class="haet-mail-plugin-left">
         <?php if( array_key_exists( 'image_url', $plugin ) ): ?>
             <img src="<?php echo $plugin['image_url']; ?>" width="128" height="128">
-        <?php else: ?>
-            <img src="https://ps.w.org/<?php echo $plugin_name; ?>/assets/icon-128x128.png" width="128" height="128">
+        <?php else: 
+            $image_url = 'https://ps.w.org/' . $plugin_name . '/assets/icon-128x128.png';
+            if( @get_headers($image_url)[0] == 'HTTP/1.1 404 Not Found' )
+                $image_url = 'https://ps.w.org/' . $plugin_name . '/assets/icon-128x128.jpg';
+            ?>
+            <img src="<?php echo $image_url; ?>" width="128" height="128">
         <?php endif; ?>
     </div>
     <div class="haet-mail-plugin-right">
