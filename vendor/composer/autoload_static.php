@@ -4,46 +4,64 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571
+class ComposerStaticInit9ed2230ac70257f403e8e80f0f3a3d71
 {
+    public static $files = array (
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'v' => 
         array (
-            'TijsVerkoyen\\CssToInlineStyles\\' => 31,
+            'voku\\helper\\' => 12,
+            'voku\\CssToInlineStyles\\' => 23,
         ),
         'S' => 
         array (
+            'Symfony\\Polyfill\\Php80\\' => 23,
             'Symfony\\Component\\CssSelector\\' => 30,
+            'Sabberworm\\CSS\\' => 15,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'TijsVerkoyen\\CssToInlineStyles\\' => 
+        'voku\\helper\\' => 
         array (
-            0 => __DIR__ . '/..' . '/tijsverkoyen/css-to-inline-styles/src',
+            0 => __DIR__ . '/..' . '/voku/simple_html_dom/src/voku/helper',
+        ),
+        'voku\\CssToInlineStyles\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/voku/css-to-inline-styles/src',
+        ),
+        'Symfony\\Polyfill\\Php80\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
         'Symfony\\Component\\CssSelector\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/css-selector',
         ),
+        'Sabberworm\\CSS\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/src',
+        ),
     );
 
-    public static $prefixesPsr0 = array (
-        'S' => 
-        array (
-            'Sabberworm\\CSS' => 
-            array (
-                0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/lib',
-            ),
-        ),
+    public static $classMap = array (
+        'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
+        'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
+        'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
+        'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInitaa2a89deb90d9c2ae28e3f47b9ad1571::$prefixesPsr0;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit9ed2230ac70257f403e8e80f0f3a3d71::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit9ed2230ac70257f403e8e80f0f3a3d71::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit9ed2230ac70257f403e8e80f0f3a3d71::$classMap;
 
         }, null, ClassLoader::class);
     }
